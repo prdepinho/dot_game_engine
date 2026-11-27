@@ -30,7 +30,21 @@ function CharacterCreationScreen:open(layer)
   local panel_x = 0
   local panel_y = 0
 
-  self.character = {}
+  self.character = {
+    name = nil,
+    sex = nil,
+    class = nil,
+    abilities = { str = 10, dex = 10, int = 10, con = 10, wis = 10, cha = 10 },
+    alignment = nil,
+    head = 1,
+    colors = {
+      primary   = { r = 0xbc, g = 0x86, b = 0x3d },
+      secondary = { r = 0x8f, g = 0x0e, b = 0x2b },
+      skin      = { r = 0xf2, g = 0xb7, b = 0x66 },
+      eyes      = { r = 0x3a, g = 0x02, b = 0x36 },
+    }
+  }
+  self.ability_points = 0
 
   create_segmented_panel({
       id = "creation_window",
@@ -189,6 +203,14 @@ class_page = {
     end)
     screen:add_component(screen.class_confirm)
 
+    x = 20
+    y = screen_dimensions.height - 30
+    screen.class_back = Button:new(screen, "class_back_button")
+    screen.class_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)
+      screen:change_page(sex_page)
+    end)
+    screen:add_component(screen.class_back)
+
 
     local desc_position = {
       x = 10 + button_dimensions.width + 10,
@@ -208,8 +230,11 @@ class_page = {
     for _,button in ipairs(screen.class_buttons) do
       screen:remove_component(button)
     end
-    screen:remove_component(screen.class_confirm)
     screen.class_buttons = {}
+    screen:remove_component(screen.class_back)
+    screen.class_back = nil
+    screen:remove_component(screen.class_confirm)
+    screen.class_confirm = nil
     screen:remove_component(screen.class_description)
     screen.class_description = nil
   end,
@@ -234,7 +259,6 @@ ability_page = {
       end
     end
 
-    screen.character.abilities = { str = 10, dex = 10, int = 10, con = 10, wis = 10, cha = 10 }
     screen.ability_points = 0
 
     local i = 0
@@ -329,6 +353,14 @@ ability_page = {
     end)
     screen:add_component(screen.ability_confirm)
 
+    x = 20
+    y = screen_dimensions.height - 30
+    screen.ability_back = Button:new(screen, "ability_back_button")
+    screen.ability_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)
+      screen:change_page(class_page)
+    end)
+    screen:add_component(screen.ability_back)
+
     y = y - 30
     screen.ability_roll = Button:new(screen, "ability_roll_button")
     screen.ability_roll:create_with_label("Roll", screen.layer+1, { x = 10, y = y }, { width = 50, height = 20 }, function(event)
@@ -401,6 +433,8 @@ ability_page = {
       screen:remove_component(button)
     end
     screen.ability_buttons = {}
+    screen:remove_component(screen.ability_back)
+    screen.ability_back = nil
     screen:remove_component(screen.ability_confirm)
     screen.ability_confirm = nil
     screen:remove_component(screen.ability_roll)
@@ -450,6 +484,14 @@ alignment_page = {
     end)
     screen:add_component(screen.alignment_confirm)
 
+    x = 20
+    y = screen_dimensions.height - 30
+    screen.alignment_back = Button:new(screen, "alignment_back_button")
+    screen.alignment_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)
+      screen:change_page(ability_page)
+    end)
+    screen:add_component(screen.alignment_back)
+
 
     local desc_position = {
       x = 10 + 70 + 10,
@@ -470,6 +512,8 @@ alignment_page = {
       screen:remove_component(button)
     end
     screen.ability_buttons = {}
+    screen:remove_component(screen.alignment_back)
+    screen.alignment_back = nil
     screen:remove_component(screen.alignment_confirm)
     screen.alignment_confirm = nil
     screen:remove_component(screen.alignment_description)
@@ -494,10 +538,18 @@ color_page = {
     end)
     screen:add_component(screen.color_confirm)
 
+    x = 20
+    y = screen_dimensions.height - 30
+    screen.color_back = Button:new(screen, "color_back_button")
+    screen.color_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)
+      screen:change_page(alignment_page)
+    end)
+    screen:add_component(screen.color_back)
+
 
     local sprite_dimensions = {
-      width = 16 * 2,
-      height = 16 * 2
+      width = 16,
+      height = 16
     }
     local sprite_position = {
       x = screen_dimensions.width / 2 - sprite_dimensions.width / 2,
@@ -525,14 +577,6 @@ color_page = {
       id = "color_sprite",
       path = "games/dungeon/swap.frag"
     })
-
-    screen.character.head = 1
-    screen.character.colors = {
-      primary   = { r = 0xbc, g = 0x86, b = 0x3d },
-      secondary = { r = 0x8f, g = 0x0e, b = 0x2b },
-      skin      = { r = 0xf2, g = 0xb7, b = 0x66 },
-      eyes      = { r = 0x3a, g = 0x02, b = 0x36 },
-    }
 
     color_page.update_sprite(screen.character, sprite_dimensions)
     color_page.update_sprite_colors(screen.character.colors)
@@ -662,6 +706,8 @@ color_page = {
     screen.skin_button = nil
     screen:remove_component(screen.eyes_button)
     screen.eyes_button = nil
+    screen:remove_component(screen.color_back)
+    screen.color_back = nil
     screen:remove_component(screen.color_confirm)
     screen.color_confirm = nil
     remove_entity("color_sprite")
@@ -689,6 +735,14 @@ name_page = {
     end)
     screen:add_component(screen.name_confirm)
 
+    x = 20
+    y = screen_dimensions.height - 30
+    screen.name_back = Button:new(screen, "name_back_button")
+    screen.name_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)
+      screen:change_page(color_page)
+    end)
+    screen:add_component(screen.name_back)
+
 
     x = screen_dimensions.width / 2 - 100 / 2
     y = screen_dimensions.height / 2 - 10
@@ -708,7 +762,10 @@ name_page = {
   end,
 
   close = function(screen)
+    screen:remove_component(screen.name_back)
+    screen.name_back = nil
     screen:remove_component(screen.name_confirm)
+    screen.name_confirm = nil
     screen.ability_buttons = {}
     screen:remove_component(screen.name_field)
     screen.name_field = nil

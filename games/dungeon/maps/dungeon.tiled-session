@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "sample_dungeon.tmx",
+    "activeFile": "sample_dungeon_2.tmx",
     "expandedProjectPaths": [
     ],
     "fileStates": {
@@ -16,31 +16,51 @@
             }
         },
         "sample_dungeon.tmx": {
-            "scale": 1.5,
+            "scale": 2,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 264.66666666666663,
-                "y": 144
+                "x": 421.5,
+                "y": 84
+            }
+        },
+        "sample_dungeon_2.tmx": {
+            "scale": 1,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 155.5,
+                "y": 323.5
+            }
+        },
+        "sample_dungeon_3.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 261.75,
+                "y": 174.25
             }
         },
         "tiles.tsx": {
-            "scaleInDock": 3,
-            "scaleInEditor": 1.5
+            "scaleInDock": 2.2202,
+            "scaleInEditor": 2
         }
     },
     "last.imagePath": "C:/Users/Paulo/source/repos/dot_game_engine/games/dungeon/assets/textures",
+    "map.height": 50,
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 16,
     "map.tileWidth": 16,
+    "map.width": 50,
     "openFiles": [
         "sample_dungeon.tmx",
-        "tiles.tsx"
+        "tiles.tsx",
+        "sample_dungeon_2.tmx"
     ],
     "project": "dungeon.tiled-project",
     "property.type": "string",
     "recentFiles": [
-        "tiles.tsx",
         "sample_dungeon.tmx",
+        "tiles.tsx",
+        "sample_dungeon_2.tmx",
         "new.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",

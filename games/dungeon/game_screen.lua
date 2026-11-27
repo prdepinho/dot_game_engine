@@ -6,9 +6,36 @@ local Token = require "games.dungeon.token"
 local Character = require "games.dungeon.character"
 local rules = require "games.dungeon.rules"
 local Screen = require "games.dungeon.screen"
+local Breadcrumbs = require "games.dungeon.breadcrumbs"
+local Path = require "games.dungeon.path"
+local ActionMovement = require "games.dungeon.action_movement"
+local Action = require "games.dungeon.action"
+
+local function dump(obj, indent, seen)
+    indent = indent or ""
+    seen = seen or {}
+    if seen[obj] then
+        print(indent .. "<circular reference>")
+        return
+    end
+    seen[obj] = true
+    for k, v in pairs(obj) do
+        if type(v) ~= "function" then
+            if type(v) == "table" then
+                print(indent .. tostring(k) .. " = {")
+                dump(v, indent .. "  ", seen)
+                print(indent .. "}")
+            else
+                print(indent .. tostring(k) .. " = " .. tostring(v))
+            end
+        end
+    end
+end
 
 local GameScreen = {}
 GameScreen.__index = GameScreen
+
+setmetatable(GameScreen, {__index = Screen})
 
 function GameScreen:new(o)
   o = o or {}
@@ -16,9 +43,23 @@ function GameScreen:new(o)
   return o
 end
 
+local breadcrumbs = Breadcrumbs:new("breadcrumbs")
+
+
+local turn_count = 0
+local movement_rate = 120  -- feet per turn  (movement_rate / 2.5 = number of half-squares)
+local remaining_movement = movement_rate
+local action = nil
+
+function end_turn()
+  remaining_movement = movement_rate
+end
+
+
 local wheel_down = false
 local mouse_position = { x = 0, y = 0 }
-local tile_cursor = { x = 0, y = 0 }
+local tile_cursor = { x = 0, y = 0 }  -- position of the half-tile cursor
+local tile_cursor_group = { x = 0, y = 0 }  -- position of the 10' tile cursor
 
 local characters = {}
 local selected_character = nil
@@ -85,118 +126,6 @@ function move_character(character, pix_x, pix_y)
   end
 end
 
--- If any point of the half-tile is on a free tile, then it is a free half-tile.
--- Except if it is an open door, then only the middle half-tile free.
-function is_half_tile_free(pix_x, pix_y)
-  local points = {
-    { x = pix_x,   y = pix_y   },
-    { x = pix_x+8, y = pix_y   },
-    { x = pix_x+8, y = pix_y+8 },
-    { x = pix_x,   y = pix_y+8 },
-  }
-
-  local open_door = true
-
-  for _,pos in ipairs(points) do
-    local tile = get_tile("floor", pos.x, pos.y)
-    local props = get_tile_properties(tile.id)
-
-    if props.type ~= "wall" and props.type ~= "door" then
-      return true
-    end
-
-    open_door = open_door and (props.type == "door" and props.state == "open")
-  end
-
-  if open_door then 
-    return true
-  end
-  
-  return false
-end
-
-
-local bread_count = 0
-local breadcrumb_paths = {}
-
-function set_breadcrumbs(path)
-  local global_tex_x = 64
-  local global_tex_y = 480
-  local tiles = {
-    { x = 8*0, y = 8*1 },
-  }
-
-  local breadcrumbs = {}
-
-  local directions = {
-    ["0,-1"]  = "up",
-    ["0,1"]   = "down",
-    ["1,0"]   = "right",
-    ["-1,0"]  = "left",
-  }
-
-  local direction_tex_map = {
-    ["up->right"]      = { x = 8*2, y = 8*1 },
-    ["up->down"]       = { x = 8*0, y = 8*1 },
-    ["up->left"]       = { x = 8*3, y = 8*1 },
-    ["right->up"]      = { x = 8*2, y = 8*1 },
-    ["right->down"]    = { x = 8*2, y = 8*0 },
-    ["right->left"]    = { x = 8*1, y = 8*1 },
-    ["down->up"]       = { x = 8*0, y = 8*1 },
-    ["down->right"]    = { x = 8*2, y = 8*0 },
-    ["down->left"]     = { x = 8*3, y = 8*0 },
-    ["left->up"]       = { x = 8*3, y = 8*1 },
-    ["left->right"]    = { x = 8*1, y = 8*1 },
-    ["left->down"]     = { x = 8*3, y = 8*0 },
-    ["center->up"]     = { x = 8*4, y = 8*1 },
-    ["center->right"]  = { x = 8*6, y = 8*1 },
-    ["center->down"]   = { x = 8*4, y = 8*0 },
-    ["center->left"]   = { x = 8*7, y = 8*1 },
-    ["up->center"]     = { x = 8*5, y = 8*1 },
-    ["right->center"]  = { x = 8*6, y = 8*0 },
-    ["down->center"]   = { x = 8*5, y = 8*0 },
-    ["left->center"]   = { x = 8*7, y = 8*0 },
-    ["center->center"] = { x = 8*1, y = 8*0 },
-  }
-
-  for i = 1, #path do
-    local prev_tile = i ~= 1 and path[i-1] or nil
-    local next_tile = i ~= #path and path[i+1] or nil
-    local tile = path[i]
-    local x = tile.x * 8
-    local y = tile.y * 8
-
-    local direction_in  = prev_tile == nil and "center" or directions[tostring(prev_tile.x - tile.x) .. "," .. tostring(prev_tile.y - tile.y)]
-    local direction_out = next_tile == nil and "center" or directions[tostring(next_tile.x - tile.x) .. "," .. tostring(next_tile.y - tile.y)]
-
-    local tex = direction_tex_map[ direction_in .. "->" .. direction_out ]
-
-    local tex_x = global_tex_x + tex.x
-    local tex_y = global_tex_y + tex.y
-
-    table.insert(breadcrumbs, { x = x, y = y, width = 8, height = 8, texture = { x = tex_x, y = tex_y, width = 8, height = 8 } })
-  end
-
-  local id = "breadcrumb_path_" .. bread_count
-  bread_count = (bread_count + 1) 
-  create_layered_panel({
-      id = id,
-      gui = false,
-      layer = 1,
-      position = { x = 0, y = 0 },
-      dimensions = { width = 0, height = 0 },
-      texture = "tiles",
-      layers = breadcrumbs
-    })
-  table.insert(breadcrumb_paths, id)
-end
-
-function delete_breadcrumbs()
-  for i,id in ipairs(breadcrumb_paths) do
-    remove_entity(id)
-  end
-  breadcrumb_paths = {}
-end
 
 
 function GameScreen:open()
@@ -204,7 +133,7 @@ function GameScreen:open()
 
   print('GameScreen open')
 
-  load_tilemap('sample_dungeon', 4, 4)  -- offset of 4 pixels
+  load_tilemap('sample_dungeon_2', 4, 4)  -- offset of 4 pixels
 
   local props = get_map_properties()
   print("map properties")
@@ -261,12 +190,65 @@ function GameScreen:open()
         color = { r = 255, g = 255, b = 255, a = 255 },
       }
     )
+    create_panel({
+        id = "tile_cursor_group",
+        gui = false,
+        layer = 9,
+        position = { x = 0, y = 0 },
+        dimensions = { width = 32, height = 32 },
+        texture = {
+          texture = "gui",
+          position = { x = 0, y = 0 },
+          dimensions = { width = 0, height = 0 },
+        },
+        on_input = function(event) 
+          return false
+        end,
+      })
+    set_show_outline(
+      {
+        id = "tile_cursor_group",
+        show = true,
+        color = { r = 255, g = 255, b = 255, a = 255 },
+      }
+    )
+
+    local hourglass_position = {
+      x = 880,
+      y = 96
+    }
+    create_panel({
+        id = "hourglass",
+        gui = true,
+        layer = 2,
+        position = { x = 0, y = 0 },
+        dimensions = { width = 16, height = 16 },
+        texture = {
+          texture = "gui",
+          position = hourglass_position,
+          dimensions = { width = 16, height = 16 },
+        },
+        on_input = function(event) 
+          return false
+        end,
+      })
+
 end
 
 local running = false
 
 function GameScreen:loop(delta)
   if running then
+    if action ~= nil then
+      if action.running then
+        action:loop(delta)
+      elseif action.finished == false then
+        action:finish()
+        running = false
+        breadcrumbs:delete_breadcrumbs()
+        action = nil
+      end
+    end
   end
 end
 
@@ -283,69 +265,44 @@ function GameScreen:on_input(event)
 
   -- mouse map panning
   if event.type == 'mouse_button_down' then
+    mouse_position = get_game_mouse_position()
+    print("mouse: " .. tostring(mouse_position.x) .. ", " .. tostring(mouse_position.y))
+
     if event.button == 2 then
       wheel_down = true
-      mouse_position = get_game_mouse_position()
 
     elseif event.button == 1 then
-
       -- path finding -----------------------
-
-      local tilemap_dimensions = get_tilemap_dimensions()
-      local rows = tilemap_dimensions.rows * 2
-      local columns = tilemap_dimensions.columns * 2
-      print("rows: " .. tostring(tilemap_dimensions.rows))
-      print("columns: " .. tostring(tilemap_dimensions.columns))
-      local graph = {}
-      for y = 0, rows -1 do
-        for x = 0, columns -1 do
-          graph[x + y * columns + 1] = is_half_tile_free(x * 8, y * 8)
-        end
-      end
-
-      print("length: " .. tostring(#graph))
-      print("rows: " .. tostring(rows) .. ", columns: " .. tostring(columns) .. " => " .. tostring(rows * columns))
-
-      for y = 0, rows -1 do
-        local line = ""
-        for x = 0, columns -1 do
-          line = line .. tostring(graph[x + y * columns + 1] == true and '.' or 'x')
-        end
-        print(line)
-      end
-
       local entity = get_entity(selected_character.sprite)
-      local begin_x = (entity.position.x + 4) / 8
-      local begin_y = (entity.position.y + 8) / 8
-      local end_x = tile_cursor.x / 8
-      local end_y = tile_cursor.y / 8
-      print(tostring(begin_x) .. ", " .. tostring(begin_y) .. " -> " .. tostring(end_x) .. ", " .. tostring(end_y))
+      local origin = {                  -- origin half-tile coordinates
+        x = (entity.position.x + 4) / 8,
+        y = (entity.position.y + 8) / 8 
+      }
+      local destination = {             -- destination half-tile coordinates
+        x = tile_cursor.x / 8,
+        y = tile_cursor.y / 8 
+      }
+      print(tostring(origin.x) .. ", " .. tostring(origin.y) .. " -> " .. tostring(destination.x) .. ", " .. tostring(destination.y))
 
-      local path = find_path({
-        graph = graph,
-        rows = rows,
-        columns = columns,
-        start = { x = begin_x, y = begin_y, },
-        destination = { x = end_x, y = end_y }
-      })
-      print(tostring(type(path)) .. ": " .. tostring(path))
-      for i,node in ipairs(path) do
-        print(tostring(i) .. ": " .. tostring(node.x) .. ", " .. tostring(node.y))
+      breadcrumbs:delete_breadcrumbs()
+      local path = Path.find_path(origin, destination)
+      while #path > remaining_movement do
+        table.remove(path)
       end
-
-      -- delete_breadcrumbs()
-      set_breadcrumbs(path)
-      ----------------------------
-
-
+      remaining_movement = remaining_movement - #path
+      breadcrumbs:set_breadcrumbs(path)
       if #path > 0 then
-        local pos = { x = 0, y = 0 }
-        if selected_character ~= nil then
-          move_character(selected_character, tile_cursor.x, tile_cursor.y)
-        end
+        action = ActionMovement:new({path=path, character=selected_character})
       end
+      ----------------------------
+      
+      print("path:")
+      dump(path)
+      print("tile_cursor")
+      dump(tile_cursor)
 
     elseif event.button == 0 then
+      wheel_down = true
       for i,character in ipairs(characters) do
         local entity = get_entity(character.sprite)
         local pos = get_game_mouse_position()
@@ -364,6 +321,8 @@ function GameScreen:on_input(event)
   elseif event.type == 'mouse_button_up' then
     if event.button == 2 then
       wheel_down = false
+    elseif event.button == 0 then
+      wheel_down = false
     end
 
   elseif event.type == 'mouse_moved' then
@@ -371,8 +330,11 @@ function GameScreen:on_input(event)
     tile_cursor.x = math.floor(pos.x / 8) * 8
     tile_cursor.y = math.floor(pos.y / 8) * 8
     set_position("tile_cursor", tile_cursor.x, tile_cursor.y)
+    tile_cursor_group.x = (math.floor((pos.x-12) / 32) * 32) +12
+    tile_cursor_group.y = (math.floor((pos.y-12) / 32) * 32) +12
+    set_position("tile_cursor_group", tile_cursor_group.x, tile_cursor_group.y)
 
-    if is_half_tile_free(tile_cursor.x, tile_cursor.y) then
+    if Path.is_half_tile_free(tile_cursor.x, tile_cursor.y) then
       set_show_outline( { id = "tile_cursor", show = true, color = { r = 255, g = 255, b = 255, a = 255 } } )
     else
       set_show_outline( { id = "tile_cursor", show = true, color = { r = 255, g = 0, b = 0, a = 255 } } )
@@ -400,6 +362,26 @@ function GameScreen:on_input(event)
     if event.key == Input.Escape then
       close_game()
 
+    elseif event.key == Input.Space then
+      turn_count = (turn_count + 1) % 6
+      local position = {
+        x = 880,
+        y = 96
+      }
+      position.x = position.x + turn_count * 16
+      set_panel_texture({
+        id = "hourglass",
+        texture = {
+          texture = "gui",
+          position = position,
+          dimensions = { width = 16, height = 16 },
+        },
+      })
+      if action ~= nil then
+        action:begin()
+        running = true
+      end
+
     elseif event.key == Input.V then
       set_entity_visibility('obstacles', true)
 
@@ -415,7 +397,7 @@ function GameScreen:on_input(event)
 
 
     elseif event.key == Input.D then
-      delete_breadcrumbs()
+      breadcrumbs:delete_breadcrumbs()
 
     elseif event.key == Input.P then
       local entity = get_entity(selected_character.sprite)
@@ -531,7 +513,7 @@ function GameScreen:on_input(event)
     end
 
   elseif event.type == 'mouse_button_down' then
-    print('mouse button: ' .. tostring(event.button))
+    -- print('mouse button: ' .. tostring(event.button))
 
   elseif event.type == 'mouse_button_up' then
     if event.button == 0 then
@@ -561,8 +543,10 @@ function GameScreen:delete()
     character:delete()
   end
   remove_entity('tile_cursor')
-  delete_breadcrumbs()
+  remove_entity('tile_cursor_group')
+  breadcrumbs:delete_breadcrumbs()
   remove_tilemap('sample_dungeon')
+  remove_entity('hourglass')
 end
 
 

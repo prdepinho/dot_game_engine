@@ -8,9 +8,18 @@ A	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        A = 0,  
 ALLONES	dot_game_engine/lua5.3.5/lbitlib.c	37;"	d	file:
 ALPHABIT	dot_game_engine/lua5.3.5/lctype.h	39;"	d
 ANDROID_INC_HPP_	dot_game_engine/tmxlite/include/tmxlite/detail/Android.hpp	29;"	d
+AStar	dot_game_engine/AStar.h	/^namespace AStar {$/;"	n
 AUXMARK	dot_game_engine/lua5.3.5/loadlib.c	272;"	d	file:
 Accelerometer	dot_game_engine/SFML-2.5.1/include/SFML/Window/Sensor.hpp	/^        Accelerometer,    \/\/\/< Measures the raw acceleration (m\/s^2)$/;"	e	enum:sf::Sensor::Type
 Accepted	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            Accepted       = 202, \/\/\/< The request has been accepted, but will be processed later by the server$/;"	e	enum:sf::Http::Response::Status
+Action:begin	games/dungeon/action.lua	/^function Action:begin()$/;"	f
+Action:finish	games/dungeon/action.lua	/^function Action:finish()$/;"	f
+Action:loop	games/dungeon/action.lua	/^function Action:loop(delta)$/;"	f
+Action:new	games/dungeon/action.lua	/^function Action:new(o)$/;"	f
+ActionMovement:begin	games/dungeon/action_movement.lua	/^function ActionMovement:begin()$/;"	f
+ActionMovement:finish	games/dungeon/action_movement.lua	/^function ActionMovement:finish()$/;"	f
+ActionMovement:loop	games/dungeon/action_movement.lua	/^function ActionMovement:loop(delta)$/;"	f
+ActionMovement:new	games/dungeon/action_movement.lua	/^function ActionMovement:new(o)$/;"	f
 Add	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/BlendMode.hpp	/^        Add,            \/\/\/< Pixel = Src * SrcFactor + Dst * DstFactor$/;"	e	enum:sf::BlendMode::Equation
 Add	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Add,          \/\/\/< The + key$/;"	e	enum:sf::Keyboard::Key
 AlResource	dot_game_engine/SFML-2.5.1/include/SFML/Audio/AlResource.hpp	/^class SFML_AUDIO_API AlResource$/;"	c	namespace:sf
@@ -52,10 +61,20 @@ Blue	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Color.hpp	/^    static con
 Bold	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Text.hpp	/^        Bold          = 1 << 0, \/\/\/< Bold characters$/;"	e	enum:sf::Text::Style
 BoolType	dot_game_engine/SFML-2.5.1/include/SFML/Network/Packet.hpp	/^    typedef bool (Packet::*BoolType)(std::size_t);$/;"	t	class:sf::Packet
 Boolean	dot_game_engine/tmxlite/include/tmxlite/Property.hpp	/^            Boolean,$/;"	m	class:tmx::final::Type
+Breadcrumbs:delete_breadcrumbs	games/dungeon/breadcrumbs.lua	/^function Breadcrumbs:delete_breadcrumbs()$/;"	f
+Breadcrumbs:new	games/dungeon/breadcrumbs.lua	/^function Breadcrumbs:new(name, o)$/;"	f
+Breadcrumbs:set_breadcrumbs	games/dungeon/breadcrumbs.lua	/^function Breadcrumbs:set_breadcrumbs(path)$/;"	f
 Broadcast	dot_game_engine/SFML-2.5.1/include/SFML/Network/IpAddress.hpp	/^    static const IpAddress Broadcast; \/\/\/< The "broadcast" address (for sending UDP messages to everyone on a local network)$/;"	m	class:sf::IpAddress
 BufferCount	dot_game_engine/SFML-2.5.1/include/SFML/Audio/SoundStream.hpp	/^        BufferCount = 3,    \/\/\/< Number of audio buffers used by the streaming loop$/;"	e	enum:sf::SoundStream::__anon27
 BufferRetries	dot_game_engine/SFML-2.5.1/include/SFML/Audio/SoundStream.hpp	/^        BufferRetries = 2   \/\/\/< Number of retries (excluding initial try) for onGetData()$/;"	e	enum:sf::SoundStream::__anon27
 Button	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^    enum Button$/;"	g	class:sf::Mouse
+Button:create_with_icon	games/dungeon/button.lua	/^function Button:create_with_icon(texture, layer, position, dimensions, on_click)$/;"	f
+Button:create_with_label	games/dungeon/button.lua	/^function Button:create_with_label(label, layer, position, dimensions, on_click)$/;"	f
+Button:delete	games/dungeon/button.lua	/^function Button:delete()$/;"	f
+Button:enable	games/dungeon/button.lua	/^function Button:enable(bool)$/;"	f
+Button:new	games/dungeon/button.lua	/^function Button:new(screen, id, o)$/;"	f
+Button:on_input	games/dungeon/button.lua	/^function Button:on_input(event)$/;"	f
+Button:set_visibility	games/dungeon/button.lua	/^function Button:set_visibility(bool)$/;"	f
 ButtonCount	dot_game_engine/SFML-2.5.1/include/SFML/Window/Joystick.hpp	/^        ButtonCount = 32, \/\/\/< Maximum number of supported buttons$/;"	e	enum:sf::Joystick::__anon32
 ButtonCount	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^        ButtonCount \/\/\/< Keep last -- the total number of mouse buttons$/;"	e	enum:sf::Mouse::Button
 Bvec2	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Glsl.hpp	/^    typedef Vector2<bool> Bvec2;$/;"	t	namespace:sf::Glsl
@@ -79,6 +98,7 @@ CIST_OAH	dot_game_engine/lua5.3.5/lstate.h	116;"	d
 CIST_TAIL	dot_game_engine/lua5.3.5/lstate.h	122;"	d
 CIST_YPCALL	dot_game_engine/lua5.3.5/lstate.h	121;"	d
 CLIBS	dot_game_engine/lua5.3.5/loadlib.c	/^static const int CLIBS = 0;$/;"	v	file:
+COMPOSITE_PANEL	dot_game_engine/Screen.h	/^	COMPOSITE_PANEL,$/;"	e	enum:EntityType
 CREATE_ABC	dot_game_engine/lua5.3.5/lopcodes.h	116;"	d
 CREATE_ABx	dot_game_engine/lua5.3.5/lopcodes.h	121;"	d
 CREATE_Ax	dot_game_engine/lua5.3.5/lopcodes.h	125;"	d
@@ -87,6 +107,21 @@ CallInfo	dot_game_engine/lua5.3.5/lstate.h	/^} CallInfo;$/;"	t	typeref:struct:Ca
 CallS	dot_game_engine/lua5.3.5/lapi.c	/^struct CallS {  \/* data to 'f_call' *\/$/;"	s	file:
 Centre	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^            Left, Centre, Right$/;"	m	class:tmx::final::HAlign
 Centre	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^            Top, Centre, Bottom$/;"	m	class:tmx::final::VAlign
+Character:create	games/dungeon/character.lua	/^function Character:create(name, class, sex)$/;"	f
+Character:delete	games/dungeon/character.lua	/^function Character:delete()$/;"	f
+Character:equip_ammo	games/dungeon/character.lua	/^function Character:equip_ammo(ammo_code, quantity)$/;"	f
+Character:equip_armor	games/dungeon/character.lua	/^function Character:equip_armor(armor_code)$/;"	f
+Character:equip_shield	games/dungeon/character.lua	/^function Character:equip_shield(shield_code)$/;"	f
+Character:equip_weapon	games/dungeon/character.lua	/^function Character:equip_weapon(weapon_code)$/;"	f
+Character:new	games/dungeon/character.lua	/^function Character:new(o)$/;"	f
+Character:set_position	games/dungeon/character.lua	/^function Character:set_position(pix_x, pix_y)$/;"	f
+Character:set_sprite	games/dungeon/character.lua	/^function Character:set_sprite()$/;"	f
+CharacterCreationScreen:change_page	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:change_page(next_page)$/;"	f
+CharacterCreationScreen:delete	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:delete()$/;"	f
+CharacterCreationScreen:loop	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:loop(delta)$/;"	f
+CharacterCreationScreen:new	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:new(o)$/;"	f
+CharacterCreationScreen:on_input	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:on_input(event)$/;"	f
+CharacterCreationScreen:open	games/dungeon/character_creation_screen.lua	/^function CharacterCreationScreen:open(layer)$/;"	f
 Chunk	dot_game_engine/SFML-2.5.1/include/SFML/Audio/SoundStream.hpp	/^    struct Chunk$/;"	s	class:sf::SoundStream
 CircleShape	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/CircleShape.hpp	/^class SFML_GRAPHICS_API CircleShape : public Shape$/;"	c	namespace:sf
 Clipboard	dot_game_engine/SFML-2.5.1/include/SFML/Window/Clipboard.hpp	/^class SFML_WINDOW_API Clipboard$/;"	c	namespace:sf
@@ -101,6 +136,12 @@ ClosureHeader	dot_game_engine/lua5.3.5/lobject.h	/^  ClosureHeader;$/;"	m	struct
 ClosureHeader	dot_game_engine/lua5.3.5/lobject.h	/^  ClosureHeader;$/;"	m	struct:LClosure
 ClosureHeader	dot_game_engine/lua5.3.5/lobject.h	443;"	d
 Color	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Color.hpp	/^class SFML_GRAPHICS_API Color$/;"	c	namespace:sf
+ColorPicker:delete	games/dungeon/color_picker.lua	/^function ColorPicker:delete()$/;"	f
+ColorPicker:loop	games/dungeon/color_picker.lua	/^function ColorPicker:loop(delta)$/;"	f
+ColorPicker:new	games/dungeon/color_picker.lua	/^function ColorPicker:new(o)$/;"	f
+ColorPicker:on_input	games/dungeon/color_picker.lua	/^function ColorPicker:on_input(event)$/;"	f
+ColorPicker:open	games/dungeon/color_picker.lua	/^function ColorPicker:open(layer, colors)$/;"	f
+ColorPicker:set_visibility	games/dungeon/color_picker.lua	/^function ColorPicker:set_visibility(bool)$/;"	f
 Colour	dot_game_engine/tmxlite/include/tmxlite/Property.hpp	/^            Colour,$/;"	m	class:tmx::final::Type
 Colour	dot_game_engine/tmxlite/include/tmxlite/Types.hpp	/^        Colour(std::uint8_t red = 0, std::uint8_t green = 0, std::uint8_t blue = 0, std::uint8_t alpha = 255)$/;"	f	struct:tmx::final
 Comma	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Comma,        \/\/\/< The , key$/;"	e	enum:sf::Keyboard::Key
@@ -113,6 +154,12 @@ CommonHeader	dot_game_engine/lua5.3.5/lobject.h	/^  CommonHeader;$/;"	m	struct:T
 CommonHeader	dot_game_engine/lua5.3.5/lobject.h	/^  CommonHeader;$/;"	m	struct:Udata
 CommonHeader	dot_game_engine/lua5.3.5/lobject.h	79;"	d
 CommonHeader	dot_game_engine/lua5.3.5/lstate.h	/^  CommonHeader;$/;"	m	struct:lua_State
+Component:create	games/dungeon/component.lua	/^function Component:create()$/;"	f
+Component:delete	games/dungeon/component.lua	/^function Component:delete()$/;"	f
+Component:enable	games/dungeon/component.lua	/^function Component:enable(bool)$/;"	f
+Component:new	games/dungeon/component.lua	/^function Component:new(screen, id, o)$/;"	f
+Component:on_input	games/dungeon/component.lua	/^function Component:on_input(event)$/;"	f
+Component:set_visibility	games/dungeon/component.lua	/^function Component:set_visibility(bool)$/;"	f
 ConnectionClosed	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            ConnectionClosed = 1002, \/\/\/< Not part of the FTP standard, generated by SFML when the low-level socket connection is unexpectedly closed$/;"	e	enum:sf::Ftp::Response::Status
 ConnectionFailed	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            ConnectionFailed = 1001, \/\/\/< Not part of the FTP standard, generated by SFML when the low-level socket connection with the server fails$/;"	e	enum:sf::Ftp::Response::Status
 ConnectionFailed	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            ConnectionFailed = 1001  \/\/\/< Connection with server failed$/;"	e	enum:sf::Http::Response::Status
@@ -151,9 +198,11 @@ Delete	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            De
 Delete	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Delete,       \/\/\/< The Delete key$/;"	e	enum:sf::Keyboard::Key
 Diagonal	dot_game_engine/tmxlite/include/tmxlite/TileLayer.hpp	/^            Diagonal = 0x2$/;"	e	enum:tmx::final::FlipFlag
 Dialog:create	games/cards/dialog.lua	/^function Dialog:create()$/;"	f
-Dialog:create	games/napoleonic/dialog.lua	/^function Dialog:create()$/;"	f
+Dialog:create	games/dungeon/dialog.lua	/^function Dialog:create(x, y, w, h)$/;"	f
+Dialog:create	games/napoleonic/dialog.lua	/^function Dialog:create(x, y, w, h)$/;"	f
 Dialog:create	games/ww2/dialog.lua	/^function Dialog:create()$/;"	f
 Dialog:new	games/cards/dialog.lua	/^function Dialog:new(o)$/;"	f
+Dialog:new	games/dungeon/dialog.lua	/^function Dialog:new(o)$/;"	f
 Dialog:new	games/napoleonic/dialog.lua	/^function Dialog:new(o)$/;"	f
 Dialog:new	games/ww2/dialog.lua	/^function Dialog:new(o)$/;"	f
 DirectoryOk	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            DirectoryOk           = 257, \/\/\/< PATHNAME created$/;"	e	enum:sf::Ftp::Response::Status
@@ -203,6 +252,8 @@ Entity	dot_game_engine/Entity.h	/^class Entity : public sf::Drawable, public sf:
 EntityType	dot_game_engine/Screen.h	/^enum EntityType {$/;"	g
 Equal	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Equal,        \/\/\/< The = key$/;"	e	enum:sf::Keyboard::Key
 Equation	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/BlendMode.hpp	/^    enum Equation$/;"	g	struct:sf::BlendMode
+Equipment:create	games/dungeon/equipment.lua	/^function Equipment:create()$/;"	f
+Equipment:new	games/dungeon/equipment.lua	/^function Equipment:new(o)$/;"	f
 Error	dot_game_engine/SFML-2.5.1/include/SFML/Network/Socket.hpp	/^        Error         \/\/\/< An unexpected error happened$/;"	e	enum:sf::Socket::Status
 Escape	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Escape,       \/\/\/< The Escape key$/;"	e	enum:sf::Keyboard::Key
 Even	dot_game_engine/tmxlite/include/tmxlite/Map.hpp	/^        Even, Odd, None$/;"	m	class:tmx::StaggerIndex
@@ -226,6 +277,7 @@ F6	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        F6,    
 F7	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        F7,           \/\/\/< The F7 key$/;"	e	enum:sf::Keyboard::Key
 F8	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        F8,           \/\/\/< The F8 key$/;"	e	enum:sf::Keyboard::Key
 F9	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        F9,           \/\/\/< The F9 key$/;"	e	enum:sf::Keyboard::Key
+FAST_A_STAR_LOOP	dot_game_engine/AStar.h	16;"	d
 FINALIZEDBIT	dot_game_engine/lua5.3.5/lgc.h	81;"	d
 FIRST_RESERVED	dot_game_engine/lua5.3.5/llex.h	14;"	d
 FLAGS	dot_game_engine/lua5.3.5/lstrlib.c	900;"	d	file:
@@ -290,6 +342,11 @@ GUI_VIEW	dot_game_engine/Screen.h	/^	GUI_VIEW$/;"	e	enum:ScreenView
 GainedFocus	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        GainedFocus,            \/\/\/< The window gained the focus (no data)$/;"	e	enum:sf::Event::EventType
 Game	dot_game_engine/Game.cpp	/^Game::Game() { }$/;"	f	class:Game
 Game	dot_game_engine/Game.h	/^class Game {$/;"	c
+GameScreen:delete	games/dungeon/game_screen.lua	/^function GameScreen:delete()$/;"	f
+GameScreen:loop	games/dungeon/game_screen.lua	/^function GameScreen:loop(delta)$/;"	f
+GameScreen:new	games/dungeon/game_screen.lua	/^function GameScreen:new(o)$/;"	f
+GameScreen:on_input	games/dungeon/game_screen.lua	/^function GameScreen:on_input(event)$/;"	f
+GameScreen:open	games/dungeon/game_screen.lua	/^function GameScreen:open()$/;"	f
 GatewayTimeout	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            GatewayTimeout      = 504, \/\/\/< The gateway server couldn't receive a response from the source server$/;"	e	enum:sf::Http::Response::Status
 Geometry	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Shader.hpp	/^        Geometry, \/\/\/< Geometry shader$/;"	e	enum:sf::Shader::Type
 Get	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            Get,   \/\/\/< Request in get mode, standard method to retrieve a page$/;"	e	enum:sf::Http::Request::Method
@@ -721,9 +778,12 @@ Labeldesc	dot_game_engine/lua5.3.5/lparser.h	/^typedef struct Labeldesc {$/;"	s
 Labeldesc	dot_game_engine/lua5.3.5/lparser.h	/^} Labeldesc;$/;"	t	typeref:struct:Labeldesc
 Labellist	dot_game_engine/lua5.3.5/lparser.h	/^typedef struct Labellist {$/;"	s
 Labellist	dot_game_engine/lua5.3.5/lparser.h	/^} Labellist;$/;"	t	typeref:struct:Labellist
+Layer	dot_game_engine/Panel.h	/^	struct Layer {$/;"	s	class:LayeredPanel
 Layer	dot_game_engine/tmxlite/include/tmxlite/Layer.hpp	/^        Layer() : m_opacity(1.f), m_visible(true) {};$/;"	f	class:tmx::Layer
 Layer	dot_game_engine/tmxlite/include/tmxlite/Layer.hpp	/^    class TMXLITE_EXPORT_API Layer$/;"	c	namespace:tmx
 LayerGroup	dot_game_engine/tmxlite/LayerGroup.cpp	/^LayerGroup::LayerGroup(const std::string& workingDir, const Vector2u& tileCount)$/;"	f	class:LayerGroup
+LayeredPanel	dot_game_engine/Panel.cpp	/^LayeredPanel::LayeredPanel($/;"	f	class:LayeredPanel
+LayeredPanel	dot_game_engine/Panel.h	/^class LayeredPanel : public Entity$/;"	c
 Left	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Left,         \/\/\/< Left arrow$/;"	e	enum:sf::Keyboard::Key
 Left	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^        Left,       \/\/\/< The left mouse button$/;"	e	enum:sf::Mouse::Button
 Left	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^            Left, Centre, Right$/;"	m	class:tmx::final::HAlign
@@ -1023,6 +1083,11 @@ Mbuffer	dot_game_engine/lua5.3.5/lzio.h	/^typedef struct Mbuffer {$/;"	s
 Mbuffer	dot_game_engine/lua5.3.5/lzio.h	/^} Mbuffer;$/;"	t	typeref:struct:Mbuffer
 MemoryInputStream	dot_game_engine/SFML-2.5.1/include/SFML/System/MemoryInputStream.hpp	/^class SFML_SYSTEM_API MemoryInputStream : public InputStream$/;"	c	namespace:sf
 Menu	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Menu,         \/\/\/< The Menu key$/;"	e	enum:sf::Keyboard::Key
+MenuScreen:delete	games/dungeon/menu_screen.lua	/^function MenuScreen:delete()$/;"	f
+MenuScreen:loop	games/dungeon/menu_screen.lua	/^function MenuScreen:loop(delta)$/;"	f
+MenuScreen:new	games/dungeon/menu_screen.lua	/^function MenuScreen:new(o)$/;"	f
+MenuScreen:on_input	games/dungeon/menu_screen.lua	/^function MenuScreen:on_input(event)$/;"	f
+MenuScreen:open	games/dungeon/menu_screen.lua	/^function MenuScreen:open(layer)$/;"	f
 Method	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^        enum Method$/;"	g	class:sf::Http::Request
 Middle	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^        Middle,     \/\/\/< The middle (wheel) mouse button$/;"	e	enum:sf::Mouse::Button
 Mouse	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^class SFML_WINDOW_API Mouse$/;"	c	namespace:sf
@@ -1063,8 +1128,11 @@ NeedInformation	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^      
 NeedPassword	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            NeedPassword       = 331, \/\/\/< User name ok, need password$/;"	e	enum:sf::Ftp::Response::Status
 NoContent	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            NoContent      = 204, \/\/\/< The server didn't send any data in return$/;"	e	enum:sf::Http::Response::Status
 NoLoop	dot_game_engine/SFML-2.5.1/include/SFML/Audio/SoundStream.hpp	/^        NoLoop = -1 \/\/\/< "Invalid" endSeeks value, telling us to continue uninterrupted$/;"	e	enum:sf::SoundStream::__anon26
+Node	dot_game_engine/AStar.h	/^		Node(sf::Vector2i coords=sf::Vector2i(), Node *parent=nullptr, float local=3.402823466e+38F, float global=3.402823466e+38F, bool visited=false)$/;"	f	struct:AStar::Node
+Node	dot_game_engine/AStar.h	/^	struct Node {$/;"	s	namespace:AStar
 Node	dot_game_engine/lua5.3.5/lobject.h	/^typedef struct Node {$/;"	s
 Node	dot_game_engine/lua5.3.5/lobject.h	/^} Node;$/;"	t	typeref:struct:Node
+NodeComparison	dot_game_engine/AStar.h	/^	struct NodeComparison {$/;"	s	namespace:AStar
 NonCopyable	dot_game_engine/SFML-2.5.1/include/SFML/System/NonCopyable.hpp	/^    NonCopyable() {}$/;"	f	class:sf::NonCopyable
 NonCopyable	dot_game_engine/SFML-2.5.1/include/SFML/System/NonCopyable.hpp	/^class SFML_SYSTEM_API NonCopyable$/;"	c	namespace:sf
 None	dot_game_engine/SFML-2.5.1/include/SFML/Network/IpAddress.hpp	/^    static const IpAddress None;      \/\/\/< Value representing an empty\/invalid address$/;"	m	class:sf::IpAddress
@@ -1193,6 +1261,15 @@ OpArgU	dot_game_engine/lua5.3.5/lopcodes.h	/^  OpArgU,  \/* argument is used *\/
 OpCode	dot_game_engine/lua5.3.5/lopcodes.h	/^} OpCode;$/;"	t	typeref:enum:__anon11
 OpMode	dot_game_engine/lua5.3.5/lopcodes.h	/^enum OpMode {iABC, iABx, iAsBx, iAx};  \/* basic instruction format *\/$/;"	g
 OpeningDataConnection	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            OpeningDataConnection       = 150, \/\/\/< File status ok, about to open data connection$/;"	e	enum:sf::Ftp::Response::Status
+Orders:add_change_formation_order	games/napoleonic/main.lua	/^function Orders:add_change_formation_order(unit, formation)$/;"	f
+Orders:add_move_order	games/napoleonic/main.lua	/^function Orders:add_move_order(unit, dst)$/;"	f
+Orders:execute_orders_loop	games/napoleonic/main.lua	/^function Orders:execute_orders_loop(elapsed_time)$/;"	f
+Orders:make_change_formation_move	games/napoleonic/main.lua	/^function Orders:make_change_formation_move(unit, formation)$/;"	f
+Orders:make_march_move	games/napoleonic/main.lua	/^function Orders:make_march_move(unit, dst)$/;"	f
+Orders:make_turn_move	games/napoleonic/main.lua	/^function Orders:make_turn_move(unit, dst)$/;"	f
+Orders:new	games/napoleonic/main.lua	/^function Orders:new(o)$/;"	f
+Orders:split_route	games/napoleonic/main.lua	/^function Orders:split_route(order)$/;"	f
+Orders:trace_route	games/napoleonic/main.lua	/^function Orders:trace_route(order)$/;"	f
 Orientation	dot_game_engine/SFML-2.5.1/include/SFML/Window/Sensor.hpp	/^        Orientation,      \/\/\/< Measures the absolute 3D orientation (degrees)$/;"	e	enum:sf::Sensor::Type
 Orientation	dot_game_engine/tmxlite/include/tmxlite/Map.hpp	/^    enum class Orientation$/;"	c	namespace:tmx
 Orthogonal	dot_game_engine/tmxlite/include/tmxlite/Map.hpp	/^        Orthogonal,$/;"	m	class:tmx::Orientation
@@ -1298,6 +1375,10 @@ ParameterNotImplemented	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	
 ParametersUnknown	dot_game_engine/SFML-2.5.1/include/SFML/Network/Ftp.hpp	/^            ParametersUnknown       = 501, \/\/\/< Syntax error in parameters or arguments$/;"	e	enum:sf::Ftp::Response::Status
 Partial	dot_game_engine/SFML-2.5.1/include/SFML/Network/Socket.hpp	/^        Partial,      \/\/\/< The socket sent a part of the data$/;"	e	enum:sf::Socket::Status
 PartialContent	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            PartialContent = 206, \/\/\/< The server has sent a part of the resource, as a response to a partial GET request$/;"	e	enum:sf::Http::Response::Status
+Path.find_path	games/dungeon/path.lua	/^function Path.find_path(src, dst)$/;"	f
+Path.is_half_tile_free	games/dungeon/path.lua	/^function Path.is_half_tile_free(pix_x, pix_y)$/;"	f
+Path.print_map	games/dungeon/path.lua	/^function Path.print_map(graph, rows, columns)$/;"	f
+Path.print_path	games/dungeon/path.lua	/^function Path.print_path(path)$/;"	f
 Pause	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Pause,        \/\/\/< The Pause key$/;"	e	enum:sf::Keyboard::Key
 Paused	dot_game_engine/SFML-2.5.1/include/SFML/Audio/SoundSource.hpp	/^        Paused,  \/\/\/< Sound is paused$/;"	e	enum:sf::SoundSource::Status
 PendingPacket	dot_game_engine/SFML-2.5.1/include/SFML/Network/TcpSocket.hpp	/^    struct PendingPacket$/;"	s	class:sf::TcpSocket
@@ -1364,10 +1445,12 @@ ResourceStream	dot_game_engine/SFML-2.5.1/include/SFML/System/FileInputStream.hp
 Resources	dot_game_engine/Resources.cpp	/^Resources::Resources() {$/;"	f	class:Resources
 Resources	dot_game_engine/Resources.h	/^class Resources {$/;"	c
 Resources:load_assets	games/cards/resources.lua	/^function Resources:load_assets()$/;"	f
+Resources:load_assets	games/dungeon/resources.lua	/^function Resources:load_assets()$/;"	f
 Resources:load_assets	games/napoleonic/resources.lua	/^function Resources:load_assets()$/;"	f
 Resources:load_assets	games/ww2/resources.lua	/^function Resources:load_assets()$/;"	f
 Resources:load_cards	games/cards/resources.lua	/^function Resources:load_cards()$/;"	f
 Resources:load_font	games/cards/resources.lua	/^function Resources:load_font()$/;"	f
+Resources:load_font	games/dungeon/resources.lua	/^function Resources:load_font()$/;"	f
 Resources:load_font	games/napoleonic/resources.lua	/^function Resources:load_font()$/;"	f
 Resources:load_font	games/ww2/resources.lua	/^function Resources:load_font()$/;"	f
 ResourcesException	dot_game_engine/Resources.h	/^	ResourcesException(std::string msg = "") : std::exception(), msg("ResourcesException: " + msg) { }$/;"	f	class:ResourcesException
@@ -1549,6 +1632,14 @@ STRING	dot_game_engine/Lua.h	/^	enum Type { STRING, NUMBER, BOOLEAN, OBJECT, FUN
 SZINT	dot_game_engine/lua5.3.5/lstrlib.c	1120;"	d	file:
 Screen	dot_game_engine/Screen.cpp	/^Screen::Screen(sf::RenderWindow *window) : window(window), created(false) {$/;"	f	class:Screen
 Screen	dot_game_engine/Screen.h	/^class Screen$/;"	c
+Screen:add_component	games/dungeon/screen.lua	/^function Screen:add_component(component)$/;"	f
+Screen:delete	games/dungeon/screen.lua	/^function Screen:delete()$/;"	f
+Screen:loop	games/dungeon/screen.lua	/^function Screen:loop(delta)$/;"	f
+Screen:new	games/dungeon/screen.lua	/^function Screen:new(o)$/;"	f
+Screen:on_input	games/dungeon/screen.lua	/^function Screen:on_input(event)$/;"	f
+Screen:open	games/dungeon/screen.lua	/^function Screen:open(layer)$/;"	f
+Screen:remove_component	games/dungeon/screen.lua	/^function Screen:remove_component(component)$/;"	f
+Screen:set_visibility	games/dungeon/screen.lua	/^function Screen:set_visibility(bool)$/;"	f
 ScreenEntity	dot_game_engine/Screen.h	/^struct ScreenEntity {$/;"	s
 ScreenView	dot_game_engine/Screen.h	/^enum ScreenView {$/;"	g
 SegmentedPanel	dot_game_engine/Panel.cpp	/^SegmentedPanel::SegmentedPanel($/;"	f	class:SegmentedPanel
@@ -1795,8 +1886,22 @@ Text	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Text.hpp	/^class SFML_GRAP
 Text	dot_game_engine/SFML-2.5.1/include/SFML/Window/Cursor.hpp	/^        Text,                   \/\/\/< I-beam, cursor when hovering over a field allowing text entry$/;"	e	enum:sf::Cursor::Type
 Text	dot_game_engine/Text.cpp	/^Text::Text(std::string font) : font(font) { }$/;"	f	class:Text
 Text	dot_game_engine/Text.h	/^class Text : public Entity {$/;"	c
+TextArea:create	games/dungeon/text_area.lua	/^function TextArea:create(layer, position, dimensions)$/;"	f
+TextArea:delete	games/dungeon/text_area.lua	/^function TextArea:delete()$/;"	f
+TextArea:new	games/dungeon/text_area.lua	/^function TextArea:new(screen, id, o)$/;"	f
+TextArea:on_input	games/dungeon/text_area.lua	/^function TextArea:on_input(event)$/;"	f
+TextArea:set_text	games/dungeon/text_area.lua	/^function TextArea:set_text(text)$/;"	f
+TextArea:set_visibility	games/dungeon/text_area.lua	/^function TextArea:set_visibility(bool)$/;"	f
 TextEntered	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        TextEntered,            \/\/\/< A character was entered (data in event.text)$/;"	e	enum:sf::Event::EventType
 TextEvent	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^    struct TextEvent$/;"	s	class:sf::Event
+TextField:create	games/dungeon/text_field.lua	/^function TextField:create(layer, position, length)$/;"	f
+TextField:delete	games/dungeon/text_field.lua	/^function TextField:delete()$/;"	f
+TextField:enable	games/dungeon/text_field.lua	/^function TextField:enable(bool)$/;"	f
+TextField:new	games/dungeon/text_field.lua	/^function TextField:new(screen, id, o)$/;"	f
+TextField:on_input	games/dungeon/text_field.lua	/^function TextField:on_input(event)$/;"	f
+TextField:set_text	games/dungeon/text_field.lua	/^function TextField:set_text(text)$/;"	f
+TextField:set_visibility	games/dungeon/text_field.lua	/^function TextField:set_visibility(bool)$/;"	f
+TextUtil	dot_game_engine/Text.h	/^namespace TextUtil {$/;"	n
 Texture	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Texture.hpp	/^class SFML_GRAPHICS_API Texture : GlResource$/;"	c	namespace:sf
 TextureTable	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Shader.hpp	/^    typedef std::map<int, const Texture*> TextureTable;$/;"	t	class:sf::Shader
 Thread	dot_game_engine/SFML-2.5.1/include/SFML/System/Thread.hpp	/^class SFML_SYSTEM_API Thread : NonCopyable$/;"	c	namespace:sf
@@ -1815,10 +1920,15 @@ TimeSpan	dot_game_engine/SFML-2.5.1/include/SFML/Audio/Music.hpp	/^    typedef S
 Titlebar	dot_game_engine/SFML-2.5.1/include/SFML/Window/WindowStyle.hpp	/^        Titlebar   = 1 << 0, \/\/\/< Title bar + fixed border$/;"	e	enum:sf::Style::__anon33
 Token	dot_game_engine/lua5.3.5/llex.h	/^typedef struct Token {$/;"	s
 Token	dot_game_engine/lua5.3.5/llex.h	/^} Token;$/;"	t	typeref:struct:Token
+Token:create	games/dungeon/token.lua	/^function Token:create(id, layer, color, token_type, x, y)$/;"	f
 Token:create	games/napoleonic/token.lua	/^function Token:create(id, layer, color, token_type, x, y)$/;"	f
+Token:fire	games/dungeon/token.lua	/^function Token:fire()$/;"	f
 Token:fire	games/napoleonic/token.lua	/^function Token:fire()$/;"	f
+Token:move	games/dungeon/token.lua	/^function Token:move(delta)$/;"	f
 Token:move	games/napoleonic/token.lua	/^function Token:move(delta)$/;"	f
+Token:new	games/dungeon/token.lua	/^function Token:new(o)$/;"	f
 Token:new	games/napoleonic/token.lua	/^function Token:new(o)$/;"	f
+Token:rotate	games/dungeon/token.lua	/^function Token:rotate(angle)$/;"	f
 Token:rotate	games/napoleonic/token.lua	/^function Token:rotate(angle)$/;"	f
 Top	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^            Top, Centre, Bottom$/;"	m	class:tmx::final::VAlign
 Touch	dot_game_engine/SFML-2.5.1/include/SFML/Window/Touch.hpp	/^class SFML_WINDOW_API Touch$/;"	c	namespace:sf
@@ -1872,8 +1982,10 @@ UnOpr	dot_game_engine/lua5.3.5/lcode.h	/^typedef enum UnOpr { OPR_MINUS, OPR_BNO
 Unauthorized	dot_game_engine/SFML-2.5.1/include/SFML/Network/Http.hpp	/^            Unauthorized        = 401, \/\/\/< The requested page needs an authentication to be accessed$/;"	e	enum:sf::Http::Response::Status
 Underlined	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Text.hpp	/^        Underlined    = 1 << 2, \/\/\/< Underlined characters$/;"	e	enum:sf::Text::Style
 UniformTable	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Shader.hpp	/^    typedef std::map<std::string, int> UniformTable;$/;"	t	class:sf::Shader
+Unit:attack	games/napoleonic/unit.lua	/^function Unit:attack()$/;"	f
+Unit:change_formation	games/napoleonic/unit.lua	/^function Unit:change_formation(formation)$/;"	f
 Unit:create	games/cards/unit.lua	/^function Unit:create(x, y, rank, file)$/;"	f
-Unit:create	games/napoleonic/unit.lua	/^function Unit:create(x, y, rank, file)$/;"	f
+Unit:create	games/napoleonic/unit.lua	/^function Unit:create(unit_id, x, y, unit_class, unit_size, layer, unit_type)$/;"	f
 Unit:create	games/ww2/unit.lua	/^function Unit:create(x, y, rank, file)$/;"	f
 Unit:fire	games/cards/unit.lua	/^function Unit:fire()$/;"	f
 Unit:fire	games/napoleonic/unit.lua	/^function Unit:fire()$/;"	f
@@ -1887,6 +1999,8 @@ Unit:new	games/ww2/unit.lua	/^function Unit:new(o)$/;"	f
 Unit:rotate	games/cards/unit.lua	/^function Unit:rotate(angle)$/;"	f
 Unit:rotate	games/napoleonic/unit.lua	/^function Unit:rotate(angle)$/;"	f
 Unit:rotate	games/ww2/unit.lua	/^function Unit:rotate(angle)$/;"	f
+Unit:rotate_sprites	games/napoleonic/unit.lua	/^function Unit:rotate_sprites()$/;"	f
+Unit:set_visible	games/napoleonic/unit.lua	/^function Unit:set_visible(visible)$/;"	f
 Unknown	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Unknown = -1, \/\/\/< Unhandled key$/;"	e	enum:sf::Keyboard::Key
 Up	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        Up,           \/\/\/< Up arrow$/;"	e	enum:sf::Keyboard::Key
 UpVal	dot_game_engine/lua5.3.5/lfunc.h	/^struct UpVal {$/;"	s
@@ -1949,6 +2063,7 @@ Vertical	dot_game_engine/tmxlite/include/tmxlite/TileLayer.hpp	/^            Ver
 VerticalWheel	dot_game_engine/SFML-2.5.1/include/SFML/Window/Mouse.hpp	/^        VerticalWheel,  \/\/\/< The vertical mouse wheel$/;"	e	enum:sf::Mouse::Wheel
 VideoMode	dot_game_engine/SFML-2.5.1/include/SFML/Window/VideoMode.hpp	/^class SFML_WINDOW_API VideoMode$/;"	c	namespace:sf
 View	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/View.hpp	/^class SFML_GRAPHICS_API View$/;"	c	namespace:sf
+ViewedEntity	dot_game_engine/Screen.h	/^struct ViewedEntity {$/;"	s
 W	dot_game_engine/SFML-2.5.1/include/SFML/Window/Keyboard.hpp	/^        W,            \/\/\/< The W key$/;"	e	enum:sf::Keyboard::Key
 WHITE0BIT	dot_game_engine/lua5.3.5/lgc.h	78;"	d
 WHITE1BIT	dot_game_engine/lua5.3.5/lgc.h	79;"	d
@@ -2109,6 +2224,7 @@ actvar	dot_game_engine/lua5.3.5/lparser.h	/^  } actvar;$/;"	m	struct:Dyndata	typ
 add	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_variable* xpath_variable_set::add(const char_t* name, xpath_value_type type)$/;"	f	class:pugi::xpath_variable_set
 addProperty	dot_game_engine/tmxlite/include/tmxlite/Layer.hpp	/^        void addProperty(const pugi::xml_node& node) { m_properties.emplace_back(); m_properties.back().parse(node); }$/;"	f	class:tmx::Layer
 add_entity	dot_game_engine/Screen.cpp	/^void Screen::add_entity(Entity *entity, std::string id, ScreenView view, int layer) {$/;"	f	class:Screen
+add_layered_panel	dot_game_engine/Screen.cpp	/^void Screen::add_layered_panel($/;"	f	class:Screen
 add_panel	dot_game_engine/Screen.cpp	/^void Screen::add_panel($/;"	f	class:Screen
 add_s	dot_game_engine/lua5.3.5/lstrlib.c	/^static void add_s (MatchState *ms, luaL_Buffer *b, const char *s,$/;"	f	file:
 add_segmented_panel	dot_game_engine/Screen.cpp	/^void Screen::add_segmented_panel($/;"	f	class:Screen
@@ -2350,6 +2466,7 @@ b_shift	dot_game_engine/lua5.3.5/lbitlib.c	/^static int b_shift (lua_State *L, l
 b_str2int	dot_game_engine/lua5.3.5/lbaselib.c	/^static const char *b_str2int (const char *s, int base, lua_Integer *pn) {$/;"	f	file:
 b_test	dot_game_engine/lua5.3.5/lbitlib.c	/^static int b_test (lua_State *L) {$/;"	f	file:
 b_xor	dot_game_engine/lua5.3.5/lbitlib.c	/^static int b_xor (lua_State *L) {$/;"	f	file:
+backward	dot_game_engine/Resources.h	/^		int backward;$/;"	m	struct:Font::Letter
 base	dot_game_engine/lua5.3.5/lstate.h	/^      StkId base;  \/* base for this function *\/$/;"	m	struct:CallInfo::__anon17::__anon18
 base64_decode	dot_game_engine/tmxlite/include/tmxlite/FreeFuncs.hpp	/^    static inline std::string base64_decode(std::string const& encoded_string)$/;"	f	namespace:tmx
 base_ci	dot_game_engine/lua5.3.5/lstate.h	/^  CallInfo base_ci;  \/* CallInfo for first level (C calling Lua) *\/$/;"	m	struct:lua_State
@@ -2405,6 +2522,7 @@ buffonstack	dot_game_engine/lua5.3.5/lauxlib.c	499;"	d	file:
 buffsize	dot_game_engine/lua5.3.5/lzio.h	/^  size_t buffsize;$/;"	m	struct:Mbuffer
 bufsize	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		size_t bufsize;$/;"	m	class:xml_buffered_writer	file:
 build	dot_game_engine/Entity.h	/^	virtual void build() {}$/;"	f	class:Entity
+build	dot_game_engine/Panel.cpp	/^void LayeredPanel::build() {$/;"	f	class:LayeredPanel
 build	dot_game_engine/Panel.cpp	/^void Panel::build() {$/;"	f	class:Panel
 build	dot_game_engine/Panel.cpp	/^void SegmentedPanel::build() {$/;"	f	class:SegmentedPanel
 build	dot_game_engine/Sprite.cpp	/^void Sprite::build() {$/;"	f	class:Sprite
@@ -2412,6 +2530,10 @@ build	dot_game_engine/TileMap.cpp	/^void TileLayer::build() {$/;"	f	class:TileLa
 busy_size	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		size_t busy_size;$/;"	m	struct:xml_memory_page	file:
 button	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        Mouse::Button button; \/\/\/< Code of the button that has been pressed$/;"	m	struct:sf::Event::MouseButtonEvent
 button	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        unsigned int button;     \/\/\/< Index of the button that has been pressed (in range [0 .. Joystick::ButtonCount - 1])$/;"	m	struct:sf::Event::JoystickButtonEvent
+button:create_with_icon(texture, self.layer+1, { x 	games/dungeon/color_picker.lua	/^    button:create_with_icon(texture, self.layer+1, { x = x, y = y }, { width = button_width, height = button_height }, function(event) $/;"	f
+button:create_with_label("Botão", self.layer+1, { x 	games/dungeon/menu_screen.lua	/^  button:create_with_label("Botão", self.layer+1, { x = 100, y = 100 }, { width = 100, height = 20 }, function() print("click") end)$/;"	f
+button:create_with_label(label, screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^      button:create_with_label(label, screen.layer+1, { x = x, y = y }, button_dimensions, function(event) $/;"	f
+button:create_with_label(label, screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^      button:create_with_label(label, screen.layer+1, { x = x, y = y }, { width = 60, height = 20 }, function(event) $/;"	f
 bvalue	dot_game_engine/lua5.3.5/lobject.h	176;"	d
 byteoffset	dot_game_engine/lua5.3.5/lutf8lib.c	/^static int byteoffset (lua_State *L) {$/;"	f	file:
 c	dot_game_engine/lua5.3.5/liolib.c	/^  int c;  \/* current character (look ahead) *\/$/;"	m	struct:__anon6	file:
@@ -2447,6 +2569,7 @@ cast_num	dot_game_engine/lua5.3.5/llimits.h	115;"	d
 cast_u	dot_game_engine/lua5.3.5/lstate.h	222;"	d
 cast_uchar	dot_game_engine/lua5.3.5/llimits.h	117;"	d
 cast_void	dot_game_engine/lua5.3.5/llimits.h	113;"	d
+change_skin	dot_game_engine/Panel.cpp	/^void LayeredPanel::change_skin($/;"	f	class:LayeredPanel
 change_skin	dot_game_engine/Panel.cpp	/^void Panel::change_skin($/;"	f	class:Panel
 change_skin	dot_game_engine/Panel.cpp	/^void SegmentedPanel::change_skin($/;"	f	class:SegmentedPanel
 changewhite	dot_game_engine/lua5.3.5/lgc.h	98;"	d
@@ -2517,6 +2640,7 @@ clearkeys	dot_game_engine/lua5.3.5/lgc.c	/^static void clearkeys (global_State *
 clearvalues	dot_game_engine/lua5.3.5/lgc.c	/^static void clearvalues (global_State *g, GCObject *l, GCObject *f) {$/;"	f	file:
 clock	dot_game_engine/Game.h	/^	sf::Clock clock;$/;"	m	class:Game
 close	dot_game_engine/Game.h	/^	static void close() { get().stop(); }$/;"	f	class:Game
+close 	games/dungeon/character_creation_screen.lua	/^  close = function(screen)$/;"	f
 close_func	dot_game_engine/lua5.3.5/lparser.c	/^static void close_func (LexState *ls) {$/;"	f	file:
 close_game	dot_game_engine/LuaExporter.cpp	/^	static int close_game(lua_State *state) {$/;"	f	namespace:LuaExporter
 close_state	dot_game_engine/lua5.3.5/lstate.c	/^static void close_state (lua_State *L) {$/;"	f	file:
@@ -2546,6 +2670,7 @@ colorEquation	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/BlendMode.hpp	/^ 
 colorSrcFactor	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/BlendMode.hpp	/^    Factor   colorSrcFactor; \/\/\/< Source blending factor for the color channels$/;"	m	struct:sf::BlendMode
 colour	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^        Colour colour;$/;"	m	struct:tmx::final
 colourFromString	dot_game_engine/tmxlite/include/tmxlite/FreeFuncs.hpp	/^    static inline Colour colourFromString(std::string str)$/;"	f	namespace:tmx
+columns	dot_game_engine/TileMap.h	/^	int columns = 0;$/;"	m	struct:TileMap
 columns	dot_game_engine/TileMap.h	/^	int columns;$/;"	m	class:TileLayer
 compact_alignment	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	static const uintptr_t compact_alignment = 1 << compact_alignment_log2;$/;"	v	file:
 compact_alignment_log2	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	static const uintptr_t compact_alignment_log2 = 2;$/;"	v	file:
@@ -2602,7 +2727,9 @@ convert_number_to_string	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN 
 convert_number_to_string_special	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN const char_t* convert_number_to_string_special(double value)$/;"	f
 convert_path_heap	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN char* convert_path_heap(const wchar_t* str)$/;"	f
 convert_string_to_number	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN double convert_string_to_number(const char_t* string)$/;"	f
+convert_utf8	dot_game_engine/Text.cpp	/^std::u32string TextUtil::convert_utf8(std::string text) {$/;"	f	class:TextUtil
 convert_wchar_endian_swap	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void convert_wchar_endian_swap(wchar_t* result, const wchar_t* data, size_t length)$/;"	f
+coords	dot_game_engine/AStar.h	/^		sf::Vector2i coords;$/;"	m	struct:AStar::Node
 copy2buff	dot_game_engine/lua5.3.5/lvm.c	/^static void copy2buff (StkId top, int n, char *buff) {$/;"	f	file:
 copy_backwards	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	template <typename I> void copy_backwards(I begin, I end, I target)$/;"	f
 copy_xpath_variable	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool copy_xpath_variable(xpath_variable* lhs, const xpath_variable* rhs)$/;"	f
@@ -2622,6 +2749,7 @@ create	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		static xpath_query_impl* c
 create	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void xml_document::create()$/;"	f	class:pugi::xml_document
 createMissingTile	dot_game_engine/tmxlite/Tileset.cpp	/^void Tileset::createMissingTile(std::uint32_t ID)$/;"	f	class:Tileset
 createTiles	dot_game_engine/tmxlite/TileLayer.cpp	/^void TileLayer::createTiles(const std::vector<std::uint32_t>& IDs, std::vector<Tile>& destination)$/;"	f	class:TileLayer
+create_layered_panel	dot_game_engine/LuaExporter.cpp	/^	static int create_layered_panel(lua_State *state) {$/;"	f	namespace:LuaExporter
 create_panel	dot_game_engine/LuaExporter.cpp	/^	static int create_panel(lua_State *state) {$/;"	f	namespace:LuaExporter
 create_registry_table	dot_game_engine/Lua.cpp	/^void Lua::create_registry_table() {$/;"	f	class:Lua
 create_segmented_panel	dot_game_engine/LuaExporter.cpp	/^	static int create_segmented_panel(lua_State *state) {$/;"	f	namespace:LuaExporter
@@ -2720,6 +2848,7 @@ deflateInit	dot_game_engine/tmxlite/miniz.c	436;"	d	file:
 deflateInit2	dot_game_engine/tmxlite/miniz.c	437;"	d	file:
 deflateReset	dot_game_engine/tmxlite/miniz.c	438;"	d	file:
 delete_buffer	dot_game_engine/Screen.h	/^	std::vector<std::string> delete_buffer;$/;"	m	class:Screen
+delete_button:create_with_label("Delete line", self.layer+1, { x 	games/dungeon/menu_screen.lua	/^  delete_button:create_with_label("Delete line", self.layer+1, { x = 20, y = 20 }, { width = 100, height = 20 }, function()$/;"	f
 delete_entity	dot_game_engine/Screen.cpp	/^void Screen::delete_entity(std::string id) {$/;"	f	class:Screen
 delete_functions	dot_game_engine/Lua.cpp	/^void LuaObject::delete_functions() {$/;"	f	class:LuaObject
 delete_functions_recursive	dot_game_engine/Lua.cpp	/^void LuaObject::delete_functions_recursive(LuaObject &object) {$/;"	f	class:LuaObject
@@ -2743,9 +2872,11 @@ difference_type	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		typedef ptrdiff_t
 difference_type	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		typedef ptrdiff_t difference_type;$/;"	t	class:pugi::xml_named_node_iterator
 difference_type	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		typedef ptrdiff_t difference_type;$/;"	t	class:pugi::xml_node_iterator
 digit	dot_game_engine/lua5.3.5/lstrlib.c	/^static int digit (int c) { return '0' <= c && c <= '9'; }$/;"	f	file:
+disable_button:create_with_label("Fête", self.layer+1, { x 	games/dungeon/menu_screen.lua	/^  disable_button:create_with_label("Fête", self.layer+1, { x = 100, y = 130 }, { width = 100, height = 20 }, function()$/;"	f
 discharge2anyreg	dot_game_engine/lua5.3.5/lcode.c	/^static void discharge2anyreg (FuncState *fs, expdesc *e) {$/;"	f	file:
 discharge2reg	dot_game_engine/lua5.3.5/lcode.c	/^static void discharge2reg (FuncState *fs, expdesc *e, int reg) {$/;"	f	file:
 dischargejpc	dot_game_engine/lua5.3.5/lcode.c	/^static void dischargejpc (FuncState *fs) {$/;"	f	file:
+distance	dot_game_engine/AStar.cpp	/^inline float AStar::distance(sf::Vector2i na, sf::Vector2i nb) {$/;"	f	class:AStar
 document_buffer_order	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN const void* document_buffer_order(const xpath_node& xnode)$/;"	f
 document_element	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_node xml_document::document_element() const$/;"	f	class:pugi::xml_document
 document_order_comparator	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	struct document_order_comparator$/;"	s	file:
@@ -2800,6 +2931,7 @@ end	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node_set::const
 end	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		It end() const { return _end; }$/;"	f	class:pugi::xml_object_range
 end_capture	dot_game_engine/lua5.3.5/lstrlib.c	/^static const char *end_capture (MatchState *ms, const char *s,$/;"	f	file:
 end_game	games/cards/main.lua	/^function end_game()$/;"	f
+end_game	games/dungeon/main.lua	/^function end_game()$/;"	f
 end_game	games/napoleonic/main.lua	/^function end_game()$/;"	f
 end_game	games/ww2/main.lua	/^function end_game()$/;"	f
 endian_swap	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	inline uint16_t endian_swap(uint16_t value)$/;"	f
@@ -2809,7 +2941,9 @@ enterblock	dot_game_engine/lua5.3.5/lparser.c	/^static void enterblock (FuncStat
 enterlevel	dot_game_engine/lua5.3.5/lparser.c	/^static void enterlevel (LexState *ls) {$/;"	f	file:
 entersweep	dot_game_engine/lua5.3.5/lgc.c	/^static void entersweep (lua_State *L) {$/;"	f	file:
 entity	dot_game_engine/Screen.h	/^	Entity *entity = nullptr;$/;"	m	struct:ScreenEntity
-entity_input_callback	dot_game_engine/Lua.cpp	/^bool LuaObject::entity_input_callback(std::string type, float elapsed_time, int key, int button, int x, int y, float delta) {$/;"	f	class:LuaObject
+entity	dot_game_engine/Screen.h	/^	Entity *entity;$/;"	m	struct:ViewedEntity
+entity_contains	dot_game_engine/LuaExporter.cpp	/^	static int entity_contains(lua_State* state) {$/;"	f	namespace:LuaExporter
+entity_input_callback	dot_game_engine/Lua.cpp	/^bool LuaObject::entity_input_callback(std::string type, float elapsed_time, int key, int button, int x, int y, float delta, int unicode) {$/;"	f	class:LuaObject
 entity_map	dot_game_engine/Screen.h	/^	std::map<std::string, ScreenEntity> entity_map;$/;"	m	class:Screen
 envn	dot_game_engine/lua5.3.5/llex.h	/^  TString *envn;  \/* environment variable name *\/$/;"	m	struct:LexState
 ephemeron	dot_game_engine/lua5.3.5/lstate.h	/^  GCObject *ephemeron;  \/* list of ephemeron tables (weak keys) *\/$/;"	m	struct:global_State
@@ -2912,6 +3046,7 @@ find_child	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		template <typename Pre
 find_child_by_attribute	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_node xml_node::find_child_by_attribute(const char_t* attr_name, const char_t* attr_value) const$/;"	f	class:pugi::xml_node
 find_child_by_attribute	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_node xml_node::find_child_by_attribute(const char_t* name_, const char_t* attr_name, const char_t* attr_value) const$/;"	f	class:pugi::xml_node
 find_node	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		template <typename Predicate> xml_node find_node(Predicate pred) const$/;"	f	class:pugi::xml_node
+find_path	dot_game_engine/LuaExporter.cpp	/^	static int find_path(lua_State *state) {$/;"	f	namespace:LuaExporter
 find_substring	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN const char_t* find_substring(const char_t* s, const char_t* p)$/;"	f
 findfield	dot_game_engine/lua5.3.5/lauxlib.c	/^static int findfield (lua_State *L, int objidx, int level) {$/;"	f	file:
 findfile	dot_game_engine/lua5.3.5/loadlib.c	/^static const char *findfile (lua_State *L, const char *name,$/;"	f	file:
@@ -2947,6 +3082,7 @@ fltvalue	dot_game_engine/lua5.3.5/lobject.h	164;"	d
 flush	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		char_t* flush(char_t* s)$/;"	f	struct:gap
 flush	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		size_t flush()$/;"	f	class:xml_buffered_writer
 flush	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		void flush(const char_t* data, size_t size)$/;"	f	class:xml_buffered_writer
+focused_entity	dot_game_engine/Screen.h	/^	ScreenEntity* focused_entity;$/;"	m	class:Screen
 font	dot_game_engine/Text.h	/^	std::string font;$/;"	m	class:Text
 fontFamily	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^        std::string fontFamily;$/;"	m	struct:tmx::final
 font_map	dot_game_engine/Resources.h	/^	std::map<std::string, Font> font_map;$/;"	m	class:Resources
@@ -3007,7 +3143,7 @@ g	dot_game_engine/tmxlite/include/tmxlite/Types.hpp	/^        std::uint8_t r, g,
 g_iofile	dot_game_engine/lua5.3.5/liolib.c	/^static int g_iofile (lua_State *L, const char *f, const char *mode) {$/;"	f	file:
 g_read	dot_game_engine/lua5.3.5/liolib.c	/^static int g_read (lua_State *L, FILE *f, int first) {$/;"	f	file:
 g_write	dot_game_engine/lua5.3.5/liolib.c	/^static int g_write (lua_State *L, FILE *f, int arg) {$/;"	f	file:
-game_entities	dot_game_engine/Screen.h	/^	std::vector< std::map<std::string, Entity*> > game_entities;$/;"	m	class:Screen
+game_entities	dot_game_engine/Screen.h	/^	std::vector< std::map<std::string, Entity*> > game_entities;  \/\/ vector index is layer, map key is entity id, map value is pointer to entity$/;"	m	class:Screen
 game_view	dot_game_engine/Screen.h	/^	sf::View game_view;$/;"	m	class:Screen
 gap	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		gap(): end(0), size(0)$/;"	f	struct:gap
 gap	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	struct gap$/;"	s	file:
@@ -3142,6 +3278,8 @@ get_direction	games/ww2/unit.lua	/^function get_direction(angle)$/;"	f
 get_document	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	template <typename Object> inline xml_document_struct& get_document(const Object* object)$/;"	f
 get_entity	dot_game_engine/LuaExporter.cpp	/^	static int get_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_entity	dot_game_engine/Screen.cpp	/^Entity *Screen::get_entity(std::string id) {$/;"	f	class:Screen
+get_entity_ids	dot_game_engine/LuaExporter.cpp	/^	static int get_entity_ids(lua_State* state) {$/;"	f	namespace:LuaExporter
+get_entity_ids	dot_game_engine/Screen.cpp	/^std::vector<std::string> Screen::get_entity_ids() {$/;"	f	class:Screen
 get_error	dot_game_engine/Lua.cpp	/^const char* Lua::get_error(lua_State *state) {$/;"	f	class:Lua
 get_file_size	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_parse_status get_file_size(FILE* file, size_t& out_result)$/;"	f
 get_float	dot_game_engine/Lua.cpp	/^float Lua::get_float(std::string name){$/;"	f	class:Lua
@@ -3149,12 +3287,15 @@ get_float	dot_game_engine/Lua.cpp	/^float Lua::get_float(std::string name, float
 get_float	dot_game_engine/Lua.cpp	/^float LuaObject::get_float(std::string name) {$/;"	f	class:LuaObject
 get_float	dot_game_engine/Lua.cpp	/^float LuaObject::get_float(std::string name, float default_value) {$/;"	f	class:LuaObject
 get_float	dot_game_engine/Lua.h	/^	float get_float() { return get_float(""); }$/;"	f	class:LuaObject
+get_focused_entity	dot_game_engine/LuaExporter.cpp	/^	static int get_focused_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
+get_focused_entity	dot_game_engine/Screen.h	/^	ScreenEntity* get_focused_entity() { return focused_entity; }$/;"	f	class:Screen
 get_font	dot_game_engine/Resources.cpp	/^Font &Resources::get_font(std::string key) {$/;"	f	class:Resources
 get_font_letter	dot_game_engine/Resources.cpp	/^Font::Letter &Resources::get_font_letter(std::string key, int code) {$/;"	f	class:Resources
 get_framerate	dot_game_engine/Game.h	/^	static int get_framerate() { return get().framerate; }$/;"	f	class:Game
 get_function_name	dot_game_engine/Lua.h	/^	std::string get_function_name() const { return function_name; }$/;"	f	class:LuaObject
 get_game_mouse_position	dot_game_engine/LuaExporter.cpp	/^	static int get_game_mouse_position(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_game_view	dot_game_engine/Screen.h	/^	sf::View &get_game_view() { return game_view; }$/;"	f	class:Screen
+get_global_bounds	dot_game_engine/Entity.h	/^	sf::FloatRect get_global_bounds() const { return getTransform().transformRect(get_local_bounds()); }$/;"	f	class:Entity
 get_gui_mouse_position	dot_game_engine/LuaExporter.cpp	/^	static int get_gui_mouse_position(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_gui_position_over_game	dot_game_engine/Screen.cpp	/^sf::Vector2f Screen::get_gui_position_over_game(float x, float y) {$/;"	f	class:Screen
 get_gui_view	dot_game_engine/Screen.h	/^	sf::View &get_gui_view() { return gui_view; }$/;"	f	class:Screen
@@ -3166,6 +3307,7 @@ get_int	dot_game_engine/Lua.cpp	/^int LuaObject::get_int(std::string name) {$/;"
 get_int	dot_game_engine/Lua.cpp	/^int LuaObject::get_int(std::string name, int default_value) {$/;"	f	class:LuaObject
 get_int	dot_game_engine/Lua.h	/^	int get_int() { return get_int(""); }$/;"	f	class:LuaObject
 get_latin1_7bit_prefix_length	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN size_t get_latin1_7bit_prefix_length(const uint8_t* data, size_t size)$/;"	f
+get_local_bounds	dot_game_engine/Entity.h	/^	sf::FloatRect get_local_bounds() const { return {  getPosition().x, getPosition().y, (float)get_width(), (float)get_height()}; }$/;"	f	class:Entity
 get_map	dot_game_engine/Lua.cpp	/^std::map<std::string, LuaObject> LuaObject::get_map(std::string name) {$/;"	f	class:LuaObject
 get_map	dot_game_engine/Lua.h	/^	std::map<std::string, LuaObject> get_map() { return get_map(""); }$/;"	f	class:LuaObject
 get_map_object	dot_game_engine/LuaExporter.cpp	/^	static int get_map_object(lua_State *state) {$/;"	f	namespace:LuaExporter
@@ -3188,9 +3330,11 @@ get_registry_index	dot_game_engine/Lua.h	/^	int get_registry_index() const { ret
 get_rotation	dot_game_engine/LuaExporter.cpp	/^	static int get_rotation(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_rows	dot_game_engine/TileMap.h	/^	int get_rows() const { return rows; }$/;"	f	class:TileLayer
 get_screen	dot_game_engine/Game.h	/^	static Screen &get_screen() { return get().screen; }$/;"	f	class:Game
+get_screen_dimensions	dot_game_engine/LuaExporter.cpp	/^	static int get_screen_dimensions(lua_State* state) {$/;"	f	namespace:LuaExporter
 get_screen_entity	dot_game_engine/Screen.cpp	/^ScreenEntity &Screen::get_screen_entity(std::string id) {$/;"	f	class:Screen
 get_screen_height	dot_game_engine/Game.h	/^	static int get_screen_height() { return get().screen_height; }$/;"	f	class:Game
 get_screen_width	dot_game_engine/Game.h	/^	static int get_screen_width() { return get().screen_width; }$/;"	f	class:Game
+get_shader	dot_game_engine/Entity.h	/^	sf::Shader &get_shader() { return shader; }$/;"	f	class:Entity
 get_sound	dot_game_engine/Resources.cpp	/^sf::SoundBuffer &Resources::get_sound(std::string key) {$/;"	f	class:Resources
 get_sound_volume	dot_game_engine/Resources.cpp	/^float Resources::get_sound_volume() {$/;"	f	class:Resources
 get_sprite	dot_game_engine/Screen.cpp	/^Sprite *Screen::get_sprite(std::string id) {$/;"	f	class:Screen
@@ -3208,14 +3352,19 @@ get_text	dot_game_engine/Screen.cpp	/^std::string Screen::get_text(std::string i
 get_text	dot_game_engine/Text.h	/^	std::string get_text() const { return text; }$/;"	f	class:Text
 get_texture	dot_game_engine/Entity.h	/^	sf::Texture* get_texture() const { return texture; };$/;"	f	class:Entity
 get_texture	dot_game_engine/Resources.cpp	/^sf::Texture &Resources::get_texture(std::string key) {$/;"	f	class:Resources
+get_texture_column_count	dot_game_engine/TileMap.h	/^	int get_texture_column_count() const { return texture_column_count; }$/;"	f	class:TileLayer
 get_tile	dot_game_engine/LuaExporter.cpp	/^	static int get_tile(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_tile	dot_game_engine/TileMap.cpp	/^sf::Vector2i TileLayer::get_tile( int tile_x, int tile_y) {$/;"	f	class:TileLayer
 get_tile_coords_under_cursor	dot_game_engine/Screen.cpp	/^sf::Vector2i Screen::get_tile_coords_under_cursor(std::string id) {$/;"	f	class:Screen
+get_tile_cursor	games/dungeon/game_screen.lua	/^function get_tile_cursor(pix_x, pix_y)$/;"	f
 get_tile_height	dot_game_engine/TileMap.h	/^	int get_tile_height() const { return tile_height; }$/;"	f	class:TileLayer
+get_tile_id	dot_game_engine/TileMap.cpp	/^int TileLayer::get_tile_id(int tile_x, int tile_y) {$/;"	f	class:TileLayer
+get_tile_properties	dot_game_engine/LuaExporter.cpp	/^	static int get_tile_properties(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_tile_texture	dot_game_engine/LuaExporter.cpp	/^	static int get_tile_texture(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_tile_under_cursor	dot_game_engine/LuaExporter.cpp	/^	static int get_tile_under_cursor(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_tile_width	dot_game_engine/TileMap.h	/^	int get_tile_width() const { return tile_width; }$/;"	f	class:TileLayer
 get_tilemap	dot_game_engine/Screen.h	/^	TileMap &get_tilemap() { return tilemap; }$/;"	f	class:Screen
+get_tilemap_dimensions	dot_game_engine/LuaExporter.cpp	/^	static int get_tilemap_dimensions(lua_State *state) {$/;"	f	namespace:LuaExporter
 get_tilemap_path	dot_game_engine/Resources.cpp	/^std::string Resources::get_tilemap_path() {$/;"	f	class:Resources
 get_token	dot_game_engine/Lua.cpp	/^LuaObject * LuaObject::get_token(std::string object_path) {$/;"	f	class:LuaObject
 get_type	dot_game_engine/Lua.h	/^	Type get_type() const { return type; }$/;"	f	class:LuaObject
@@ -3270,6 +3419,7 @@ getuservalue	dot_game_engine/lua5.3.5/lobject.h	377;"	d
 gfasttm	dot_game_engine/lua5.3.5/ltm.h	48;"	d
 gkey	dot_game_engine/lua5.3.5/ltable.h	19;"	d
 glStatesSet	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderTarget.hpp	/^        bool      glStatesSet;    \/\/\/< Are our internal GL states set yet?$/;"	m	struct:sf::RenderTarget::StatesCache
+global	dot_game_engine/AStar.h	/^		float global;$/;"	m	struct:AStar::Node
 global_State	dot_game_engine/lua5.3.5/lstate.h	/^typedef struct global_State {$/;"	s
 global_State	dot_game_engine/lua5.3.5/lstate.h	/^} global_State;$/;"	t	typeref:struct:global_State
 glyphs	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Font.hpp	/^        GlyphTable       glyphs;  \/\/\/< Table mapping code points to their corresponding glyph$/;"	m	struct:sf::Font::Page
@@ -3314,6 +3464,7 @@ hasmultret	dot_game_engine/lua5.3.5/lparser.c	37;"	d	file:
 header	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		impl::compact_header header;$/;"	m	struct:pugi::xml_attribute_struct	file:
 header	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		impl::compact_header header;$/;"	m	struct:pugi::xml_node_struct	file:
 height	dot_game_engine/Entity.h	/^	int height;$/;"	m	class:Entity
+height	dot_game_engine/Panel.h	/^		int height;$/;"	m	struct:LayeredPanel::Layer
 height	dot_game_engine/Resources.h	/^	int height;$/;"	m	struct:Font
 height	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Font.hpp	/^        unsigned int height; \/\/\/< Height of the row$/;"	m	struct:sf::Font::Row
 height	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Rect.hpp	/^    T height; \/\/\/< Height of the rectangle$/;"	m	class:sf::Rect
@@ -3348,6 +3499,7 @@ i_ci	dot_game_engine/lua5.3.5/lua.h	/^  struct CallInfo *i_ci;  \/* active funct
 i_key	dot_game_engine/lua5.3.5/lobject.h	/^  TKey i_key;$/;"	m	struct:Node
 i_val	dot_game_engine/lua5.3.5/lobject.h	/^  TValue i_val;$/;"	m	struct:Node
 id	dot_game_engine/Entity.h	/^	long id;$/;"	m	class:Entity
+id	dot_game_engine/Screen.h	/^	std::string id;$/;"	m	struct:ScreenEntity
 id	dot_game_engine/Sprite.h	/^	std::string id;$/;"	m	class:Sprite
 idx	dot_game_engine/lua5.3.5/lobject.h	/^  lu_byte idx;  \/* index of upvalue (in stack or in outer function's list) *\/$/;"	m	struct:Upvaldesc
 idx	dot_game_engine/lua5.3.5/lparser.h	/^      short idx;  \/* index (R\/K) *\/$/;"	m	struct:expdesc::__anon14::__anon15
@@ -3356,6 +3508,7 @@ ifstat	dot_game_engine/lua5.3.5/lparser.c	/^static void ifstat (LexState *ls, in
 imagePath	dot_game_engine/tmxlite/include/tmxlite/Tileset.hpp	/^            std::string imagePath;$/;"	m	struct:tmx::final::final
 imagePosition	dot_game_engine/tmxlite/include/tmxlite/Tileset.hpp	/^            Vector2u imagePosition;$/;"	m	struct:tmx::final::final
 imageSize	dot_game_engine/tmxlite/include/tmxlite/Tileset.hpp	/^            Vector2u imageSize;$/;"	m	struct:tmx::final::final
+in_bounds	dot_game_engine/AStar.cpp	/^inline bool AStar::in_bounds(int x, int y, int width, int height) {$/;"	f	class:AStar
 in_bounds	dot_game_engine/Entity.h	/^	bool in_bounds(int x, int y) const { return x >= get_x() && x < get_x() + width && y >= get_y() && y < get_y() + height; }$/;"	f	class:Entity
 inclinenumber	dot_game_engine/lua5.3.5/llex.c	/^static void inclinenumber (LexState *ls) {$/;"	f	file:
 ind	dot_game_engine/lua5.3.5/lparser.h	/^    } ind;$/;"	m	union:expdesc::__anon14	typeref:struct:expdesc::__anon14::__anon15
@@ -3426,6 +3579,7 @@ isInfinite	dot_game_engine/tmxlite/include/tmxlite/Map.hpp	/^        bool isInfi
 isLfunction	dot_game_engine/lua5.3.5/lobject.h	466;"	d
 isLua	dot_game_engine/lua5.3.5/lstate.h	127;"	d
 is_attribute_of	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool is_attribute_of(xml_attribute_struct* attr, xml_node_struct* node)$/;"	f
+is_focused_entity	dot_game_engine/LuaExporter.cpp	/^	static int is_focused_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
 is_fullscreen	dot_game_engine/Game.h	/^	static bool is_fullscreen() { return get().fullscreen; }$/;"	f	class:Game
 is_limit_framerate	dot_game_engine/Game.h	/^	static bool is_limit_framerate() { return get().limit_framerate; }$/;"	f	class:Game
 is_little_endian	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool is_little_endian()$/;"	f
@@ -3436,6 +3590,7 @@ is_posinv_step	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		bool is_posinv_ste
 is_text_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	inline bool is_text_node(xml_node_struct* node)$/;"	f
 is_use_vsync	dot_game_engine/Game.h	/^	static bool is_use_vsync() { return get().use_vsync; }$/;"	f	class:Game
 is_vararg	dot_game_engine/lua5.3.5/lobject.h	/^  lu_byte is_vararg;$/;"	m	struct:Proto
+is_within_entity_gobal_bounds	dot_game_engine/Screen.cpp	/^bool Screen::is_within_entity_gobal_bounds(std::string id, float x, float y) {$/;"	f	class:Screen
 is_xpath_attribute	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	inline bool is_xpath_attribute(const char_t* name)$/;"	f
 isblack	dot_game_engine/lua5.3.5/lgc.h	88;"	d
 iscleared	dot_game_engine/lua5.3.5/lgc.c	/^static int iscleared (global_State *g, const TValue *o) {$/;"	f	file:
@@ -3586,6 +3741,7 @@ latin1_writer	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	struct latin1_writer
 lauxlib_c	dot_game_engine/lua5.3.5/lauxlib.c	7;"	d	file:
 lauxlib_h	dot_game_engine/lua5.3.5/lauxlib.h	9;"	d
 layer	dot_game_engine/Screen.h	/^	int layer;$/;"	m	struct:ScreenEntity
+layers	dot_game_engine/Panel.h	/^	std::vector<LayeredPanel::Layer> layers;$/;"	m	class:LayeredPanel
 layers_to_order_by_position	dot_game_engine/Screen.h	/^	std::map<int, bool> layers_to_order_by_position;$/;"	m	class:Screen
 lbaselib_c	dot_game_engine/lua5.3.5/lbaselib.c	7;"	d	file:
 lbitlib_c	dot_game_engine/lua5.3.5/lbitlib.c	7;"	d	file:
@@ -3703,6 +3859,7 @@ load_file	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_parse_resul
 load_file	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_parse_result xml_document::load_file(const wchar_t* path_, unsigned int options, xml_encoding encoding)$/;"	f	class:pugi::xml_document
 load_file_impl	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_parse_result load_file_impl(xml_document_struct* doc, FILE* file, unsigned int options, xml_encoding encoding, char_t** out_buffer)$/;"	f
 load_music	dot_game_engine/Resources.cpp	/^bool Resources::load_music(std::string key, std::string path) {$/;"	f	class:Resources
+load_shader_fragment	dot_game_engine/LuaExporter.cpp	/^	static int load_shader_fragment(lua_State *state) {$/;"	f	namespace:LuaExporter
 load_sound	dot_game_engine/Resources.cpp	/^bool Resources::load_sound(std::string key, std::string path) {$/;"	f	class:Resources
 load_stream_data_noseek	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	template <typename T> PUGI__FN xml_parse_status load_stream_data_noseek(std::basic_istream<T>& stream, void** out_buffer, size_t* out_size)$/;"	f
 load_stream_data_seek	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	template <typename T> PUGI__FN xml_parse_status load_stream_data_seek(std::basic_istream<T>& stream, void** out_buffer, size_t* out_size)$/;"	f
@@ -3716,6 +3873,7 @@ loadfunc	dot_game_engine/lua5.3.5/loadlib.c	/^static int loadfunc (lua_State *L,
 loadlib_c	dot_game_engine/lua5.3.5/loadlib.c	11;"	d	file:
 lobject_c	dot_game_engine/lua5.3.5/lobject.c	7;"	d	file:
 lobject_h	dot_game_engine/lua5.3.5/lobject.h	9;"	d
+local	dot_game_engine/AStar.h	/^		float local;$/;"	m	struct:AStar::Node
 local_name	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN const char_t* local_name(const xpath_node& node)$/;"	f
 localfunc	dot_game_engine/lua5.3.5/lparser.c	/^static void localfunc (LexState *ls) {$/;"	f	file:
 localstat	dot_game_engine/lua5.3.5/lparser.c	/^static void localstat (LexState *ls) {$/;"	f	file:
@@ -3725,6 +3883,7 @@ lookahead	dot_game_engine/lua5.3.5/llex.h	/^  Token lookahead;  \/* look ahead t
 lookforfunc	dot_game_engine/lua5.3.5/loadlib.c	/^static int lookforfunc (lua_State *L, const char *path, const char *sym) {$/;"	f	file:
 loop	dot_game_engine/Game.cpp	/^void Game::loop() {$/;"	f	class:Game
 loop	games/cards/main.lua	/^function loop(delta)$/;"	f
+loop	games/dungeon/main.lua	/^function loop(delta)$/;"	f
 loop	games/napoleonic/main.lua	/^function loop(delta)$/;"	f
 loop	games/ww2/main.lua	/^function loop(delta)$/;"	f
 loop_animation	dot_game_engine/Sprite.cpp	/^void Sprite::loop_animation(std::string key) { set_animation(key, true); }$/;"	f	class:Sprite
@@ -4728,12 +4887,15 @@ metatable	dot_game_engine/lua5.3.5/lobject.h	/^  struct Table *metatable;$/;"	m	
 min_element	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	template <typename I, typename Pred> I min_element(I begin, I end, const Pred& pred)$/;"	f
 min_expand	dot_game_engine/lua5.3.5/lstrlib.c	/^static const char *min_expand (MatchState *ms, const char *s,$/;"	f	file:
 minorVersion	dot_game_engine/SFML-2.5.1/include/SFML/Window/ContextSettings.hpp	/^    unsigned int minorVersion;      \/\/\/< Minor number of the context version to create$/;"	m	struct:sf::ContextSettings
+minus_button:create_with_label("-", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^        minus_button:create_with_label("-", screen.layer+1, { x = x, y = y }, { width = 16, height = 12 }, function(event) $/;"	f
 mode	dot_game_engine/lua5.3.5/ldo.c	/^  const char *mode;$/;"	m	struct:SParser	file:
 modinit	dot_game_engine/lua5.3.5/loadlib.c	/^static void modinit (lua_State *L, const char *modname) {$/;"	f	file:
 mouseButton	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        MouseButtonEvent      mouseButton;       \/\/\/< Mouse button event parameters (Event::MouseButtonPressed, Event::MouseButtonReleased)$/;"	m	union:sf::Event::__anon31
 mouseMove	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        MouseMoveEvent        mouseMove;         \/\/\/< Mouse move event parameters (Event::MouseMoved)$/;"	m	union:sf::Event::__anon31
 mouseWheel	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        MouseWheelEvent       mouseWheel;        \/\/\/< Mouse wheel event parameters (Event::MouseWheelMoved) (deprecated)$/;"	m	union:sf::Event::__anon31
 mouseWheelScroll	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        MouseWheelScrollEvent mouseWheelScroll;  \/\/\/< Mouse wheel event parameters (Event::MouseWheelScrolled)$/;"	m	union:sf::Event::__anon31
+move_character	games/dungeon/game_screen.lua	/^function move_character(character, pix_x, pix_y)$/;"	f
+move_character_to_tile	games/dungeon/game_screen.lua	/^function move_character_to_tile(character, pix_x, pix_y)$/;"	f
 move_entity	dot_game_engine/LuaExporter.cpp	/^	static int move_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
 move_entity	dot_game_engine/Screen.cpp	/^void Screen::move_entity(std::string id, float delta_x, float delta_y) {$/;"	f	class:Screen
 movegotosout	dot_game_engine/lua5.3.5/lparser.c	/^static void movegotosout (FuncState *fs, BlockCnt *bl) {$/;"	f	file:
@@ -5022,15 +5184,27 @@ old_errfunc	dot_game_engine/lua5.3.5/lstate.h	/^      ptrdiff_t old_errfunc;$/;"
 oldpc	dot_game_engine/lua5.3.5/lstate.h	/^  const Instruction *oldpc;  \/* last pc traced *\/$/;"	m	struct:lua_State
 on_dimensions_changed	dot_game_engine/Entity.h	/^	virtual void on_dimensions_changed() { updateOutline(); }$/;"	f	class:Entity
 on_input	games/cards/main.lua	/^function on_input(event)$/;"	f
+on_input	games/dungeon/main.lua	/^function on_input(event)$/;"	f
 on_input	games/napoleonic/main.lua	/^function on_input(event)$/;"	f
 on_input	games/ww2/main.lua	/^function on_input(event)$/;"	f
 on_input 	games/cards/dialog.lua	/^    on_input = function(event) $/;"	f
 on_input 	games/cards/main.lua	/^      on_input = function(event) $/;"	f
+on_input 	games/dungeon/button.lua	/^    on_input = function(event) $/;"	f
+on_input 	games/dungeon/character.lua	/^    on_input = function(event) $/;"	f
+on_input 	games/dungeon/character_creation_screen.lua	/^        on_input = function(event) $/;"	f
+on_input 	games/dungeon/character_creation_screen.lua	/^      on_input = function(event) $/;"	f
+on_input 	games/dungeon/color_picker.lua	/^      on_input = function(event) $/;"	f
+on_input 	games/dungeon/dialog.lua	/^    on_input = function(event) $/;"	f
+on_input 	games/dungeon/game_screen.lua	/^        on_input = function(event) $/;"	f
+on_input 	games/dungeon/menu_screen.lua	/^      on_input = function(event) $/;"	f
+on_input 	games/dungeon/text_area.lua	/^    on_input = function(event) $/;"	f
+on_input 	games/dungeon/text_field.lua	/^    on_input = function(event) $/;"	f
 on_input 	games/napoleonic/dialog.lua	/^    on_input = function(event) $/;"	f
 on_input 	games/ww2/dialog.lua	/^    on_input = function(event) $/;"	f
 on_moved	dot_game_engine/Entity.h	/^	virtual void on_moved() { updateOutline(); }$/;"	f	class:Entity
 opaque	dot_game_engine/tmxlite/miniz.c	/^  void *opaque;                     \/\/ heap alloc function user pointer$/;"	m	struct:mz_stream_s	file:
 open	dot_game_engine/lua5.3.5/lfunc.h	/^    } open;$/;"	m	union:UpVal::__anon4	typeref:struct:UpVal::__anon4::__anon5
+open 	games/dungeon/character_creation_screen.lua	/^  open = function(screen)$/;"	f
 open_file_wide	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN FILE* open_file_wide(const wchar_t* path, const wchar_t* mode)$/;"	f
 open_func	dot_game_engine/lua5.3.5/lparser.c	/^static void open_func (LexState *ls, FuncState *fs, BlockCnt *bl) {$/;"	f	file:
 opencheck	dot_game_engine/lua5.3.5/liolib.c	/^static void opencheck (lua_State *L, const char *fname, const char *mode) {$/;"	f	file:
@@ -5055,6 +5229,7 @@ operator &&	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool operator
 operator &&	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool operator&&(const xml_text& lhs, bool rhs)$/;"	f	namespace:pugi
 operator &&	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool operator&&(const xpath_node& lhs, bool rhs)$/;"	f	namespace:pugi
 operator &=	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		void operator&=(uintptr_t mod)$/;"	f	class:compact_header
+operator ()	dot_game_engine/AStar.h	/^		bool operator() (const Node *lhs, const Node *rhs) {$/;"	f	struct:AStar::NodeComparison
 operator ()	dot_game_engine/TileMap.h	/^		constexpr bool operator()(const sf::Vector2i &lhs, const sf::Vector2i &rhs) const {$/;"	f	struct:TileLayer::VectorCmp
 operator ()	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		bool operator()(const xpath_node& lhs, const xpath_node& rhs) const$/;"	f	struct:document_order_comparator
 operator ()	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		bool operator()(const xpath_node& lhs, const xpath_node& rhs) const$/;"	f	struct:duplicate_comparator
@@ -5131,7 +5306,7 @@ operator >=	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool xml_node
 operator T*	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		operator T*() const$/;"	f	class:compact_pointer
 operator T*	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		operator T*() const$/;"	f	class:compact_pointer_parent
 operator []	dot_game_engine/Lua.h	/^	LuaObject &operator[](const std::string key) { return object[key]; }$/;"	f	class:LuaObject
-operator []	dot_game_engine/Lua.h	/^	LuaObject &operator[](unsigned int index) { std::stringstream ss; ss << (index + 1); return object[ss.str()]; }$/;"	f	class:LuaObject
+operator []	dot_game_engine/Lua.h	/^	LuaObject &operator[](size_t index) { std::stringstream ss; ss << (index + 1); return object[ss.str()]; }$/;"	f	class:LuaObject
 operator []	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN const xpath_node& xpath_node_set::operator[](size_t index) const$/;"	f	class:pugi::xpath_node_set
 operator bool	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_parse_result::operator bool() const$/;"	f	class:pugi::xml_parse_result
 operator bool	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_parse_result::operator bool() const$/;"	f	class:pugi::xpath_parse_result
@@ -5166,6 +5341,7 @@ os_time	dot_game_engine/lua5.3.5/loslib.c	/^static int os_time (lua_State *L) {$
 os_tmpname	dot_game_engine/lua5.3.5/loslib.c	/^static int os_tmpname (lua_State *L) {$/;"	f	file:
 otherwhite	dot_game_engine/lua5.3.5/lgc.h	94;"	d
 outline	dot_game_engine/Entity.h	/^	}outline;$/;"	m	class:Entity	typeref:struct:Entity::__anon1
+override	dot_game_engine/Panel.h	/^	virtual void build() override;$/;"	m	class:LayeredPanel
 override	dot_game_engine/Panel.h	/^	virtual void build() override;$/;"	m	class:Panel
 override	dot_game_engine/Panel.h	/^	virtual void build() override;$/;"	m	class:SegmentedPanel
 override	dot_game_engine/Sprite.h	/^	virtual void build() override;$/;"	m	class:Sprite
@@ -5188,10 +5364,13 @@ pack	dot_game_engine/lua5.3.5/ltablib.c	/^static int pack (lua_State *L) {$/;"	f
 packint	dot_game_engine/lua5.3.5/lstrlib.c	/^static void packint (luaL_Buffer *b, lua_Unsigned n,$/;"	f	file:
 page_offset	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		uint16_t page_offset; \/\/ offset from page->data$/;"	m	struct:xml_memory_string_header	file:
 pairsmeta	dot_game_engine/lua5.3.5/lbaselib.c	/^static int pairsmeta (lua_State *L, const char *method, int iszero,$/;"	f	file:
+pan_entity_view	dot_game_engine/LuaExporter.cpp	/^	static int pan_entity_view(lua_State* state) {$/;"	f	namespace:LuaExporter
+pan_entity_view	dot_game_engine/Screen.cpp	/^void Screen::pan_entity_view(std::string id, sf::Vector2f v) {$/;"	f	class:Screen
 pan_game_view	dot_game_engine/LuaExporter.cpp	/^	static int pan_game_view(lua_State *state) {$/;"	f	namespace:LuaExporter
 pan_game_view	dot_game_engine/Screen.cpp	/^void Screen::pan_game_view(sf::Vector2f v) {$/;"	f	class:Screen
 panic	dot_game_engine/lua5.3.5/lauxlib.c	/^static int panic (lua_State *L) {$/;"	f	file:
 panic	dot_game_engine/lua5.3.5/lstate.h	/^  lua_CFunction panic;  \/* to be called in unprotected errors *\/$/;"	m	struct:global_State
+parent	dot_game_engine/AStar.h	/^		Node *parent;$/;"	m	struct:AStar::Node
 parent	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		impl::compact_pointer_parent<xml_node_struct, 6> parent;$/;"	m	struct:pugi::xml_node_struct	file:
 parent	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_node xml_node::parent() const$/;"	f	class:pugi::xml_node
 parent	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_node xpath_node::parent() const$/;"	f	class:pugi::xpath_node
@@ -5272,6 +5451,7 @@ pk_funcs	dot_game_engine/lua5.3.5/loadlib.c	/^static const luaL_Reg pk_funcs[] =
 places	dot_game_engine/TileMap.h	/^		std::map<sf::Vector2i, bool, TileLayer::VectorCmp> places;$/;"	m	struct:TileLayer::Animation
 play_music	dot_game_engine/Resources.cpp	/^void Resources::play_music(std::string key) {$/;"	f	class:Resources
 play_sound	dot_game_engine/Resources.cpp	/^void Resources::play_sound(std::string key) {$/;"	f	class:Resources
+plus_button:create_with_label("+", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^        plus_button:create_with_label("+", screen.layer+1, { x = x, y = y }, { width = 16, height = 12 }, function(event) $/;"	f
 point2uint	dot_game_engine/lua5.3.5/llimits.h	59;"	d
 pointer	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		typedef xml_attribute* pointer;$/;"	t	class:pugi::xml_attribute_iterator
 pointer	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		typedef xml_node* pointer;$/;"	t	class:pugi::xml_named_node_iterator
@@ -5400,6 +5580,8 @@ remove_child	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN bool xml_nod
 remove_duplicates	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		void remove_duplicates()$/;"	f	class:xpath_node_set_raw
 remove_entity	dot_game_engine/LuaExporter.cpp	/^	static int remove_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
 remove_entity	dot_game_engine/Screen.cpp	/^void Screen::remove_entity(std::string id) {$/;"	f	class:Screen
+remove_entity_view	dot_game_engine/LuaExporter.cpp	/^	static int remove_entity_view(lua_State* state) {$/;"	f	namespace:LuaExporter
+remove_entity_view	dot_game_engine/Screen.cpp	/^void Screen::remove_entity_view(std::string id) {$/;"	f	class:Screen
 remove_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	inline void remove_node(xml_node_struct* node)$/;"	f
 remove_tilemap	dot_game_engine/LuaExporter.cpp	/^	static int remove_tilemap(lua_State *state) {$/;"	f	namespace:LuaExporter
 remove_tilemap	dot_game_engine/Screen.cpp	/^void Screen::remove_tilemap() {$/;"	f	class:Screen
@@ -5450,12 +5632,15 @@ rotate_entity	dot_game_engine/LuaExporter.cpp	/^	static int rotate_entity(lua_St
 round_nearest	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN double round_nearest(double value)$/;"	f
 round_nearest_nzero	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN double round_nearest_nzero(double value)$/;"	f
 rows	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Font.hpp	/^        std::vector<Row> rows;    \/\/\/< List containing the position of all the existing rows$/;"	m	struct:sf::Font::Page
+rows	dot_game_engine/TileMap.h	/^	int rows = 0;$/;"	m	struct:TileMap
 rows	dot_game_engine/TileMap.h	/^	int rows;$/;"	m	class:TileLayer
 rttype	dot_game_engine/lua5.3.5/lobject.h	127;"	d
+rules.experience_for_level	games/dungeon/rules.lua	/^function rules.experience_for_level(class, level)$/;"	f
+rules.roll_dice	games/dungeon/rules.lua	/^function rules.roll_dice(formula)$/;"	f
 run	dot_game_engine/Game.h	/^	bool run;$/;"	m	class:Game
 run_end_game	dot_game_engine/Lua.cpp	/^void Lua::run_end_game() {$/;"	f	class:Lua
 run_loop	dot_game_engine/Lua.cpp	/^void Lua::run_loop(float delta) {$/;"	f	class:Lua
-run_on_input	dot_game_engine/Lua.cpp	/^void Lua::run_on_input(std::string type, float elapsed_time, int key, int button, int x, int y, float delta) {$/;"	f	class:Lua
+run_on_input	dot_game_engine/Lua.cpp	/^void Lua::run_on_input(std::string type, float elapsed_time, int key, int button, int x, int y, float delta, int unicode) {$/;"	f	class:Lua
 run_start_game	dot_game_engine/Lua.cpp	/^void Lua::run_start_game() {$/;"	f	class:Lua
 runafewfinalizers	dot_game_engine/lua5.3.5/lgc.c	/^static int runafewfinalizers (lua_State *L) {$/;"	f	file:
 s	dot_game_engine/lua5.3.5/lauxlib.c	/^  const char *s;$/;"	m	struct:LoadS	file:
@@ -5488,8 +5673,29 @@ savestack	dot_game_engine/lua5.3.5/ldo.h	32;"	d
 scanformat	dot_game_engine/lua5.3.5/lstrlib.c	/^static const char *scanformat (lua_State *L, const char *strfrmt, char *form) {$/;"	f	file:
 scratch	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		} scratch;$/;"	m	class:xml_buffered_writer	typeref:union:xml_buffered_writer::__anon37	file:
 screen	dot_game_engine/Game.h	/^	Screen screen;$/;"	m	class:Game
+screen.ability_back:create_with_label("Back", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.ability_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.ability_confirm:create_with_label("Confirm", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.ability_confirm:create_with_label("Confirm", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.ability_roll:create_with_label("Roll", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.ability_roll:create_with_label("Roll", screen.layer+1, { x = 10, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.alignment_back:create_with_label("Back", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.alignment_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.alignment_confirm:create_with_label("Confirm", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.alignment_confirm:create_with_label("Confirm", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.button_female:create_with_label("Female", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.button_female:create_with_label("Female", screen.layer+1, { x = x + button_dimensions.width * 2, y = y }, button_dimensions, function()$/;"	f
+screen.button_male:create_with_label("Male", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.button_male:create_with_label("Male", screen.layer+1, { x = x, y = y }, button_dimensions, function() $/;"	f
+screen.class_back:create_with_label("Back", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.class_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.class_confirm:create_with_label("Confirm", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.class_confirm:create_with_label("Confirm", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.color_back:create_with_label("Back", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.color_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.color_confirm:create_with_label("Confirm", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.color_confirm:create_with_label("Confirm", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.color_picker_screen.callback 	games/dungeon/character_creation_screen.lua	/^      screen.color_picker_screen.callback = function (color) $/;"	f
+screen.eyes_button:create_with_label("Eyes color", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.eyes_button:create_with_label("Eyes color", screen.layer+1, { x = x, y = y }, button_dimensions, function(event)$/;"	f
+screen.head_button:create_with_label("Swap head", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.head_button:create_with_label("Swap head", screen.layer+1, { x = x, y = y }, button_dimensions, function (event)$/;"	f
+screen.name_back:create_with_label("Back", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.name_back:create_with_label("Back", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.name_confirm:create_with_label("Confirm", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.name_confirm:create_with_label("Confirm", screen.layer+1, { x = x, y = y }, { width = 50, height = 20 }, function(event)$/;"	f
+screen.name_field.callback 	games/dungeon/character_creation_screen.lua	/^    screen.name_field.callback = function(unicode)$/;"	f
+screen.primary_button:create_with_label("Primary color", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.primary_button:create_with_label("Primary color", screen.layer+1, { x = x, y = y }, button_dimensions, function(event)$/;"	f
+screen.secondary_button:create_with_label("Secondary color", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.secondary_button:create_with_label("Secondary color", screen.layer+1, { x = x, y = y }, button_dimensions, function(event)$/;"	f
+screen.skin_button:create_with_label("Skin color", screen.layer+1, { x 	games/dungeon/character_creation_screen.lua	/^    screen.skin_button:create_with_label("Skin color", screen.layer+1, { x = x, y = y }, button_dimensions, function(event)$/;"	f
 screen_height	dot_game_engine/Game.h	/^	int screen_height;$/;"	m	class:Game
 screen_width	dot_game_engine/Game.h	/^	int screen_width;$/;"	m	class:Game
+search	dot_game_engine/AStar.cpp	/^std::stack<sf::Vector2i> AStar::search(std::vector<bool> graph, unsigned int column_count, sf::Vector2i start, sf::Vector2i end, unsigned int limit, bool ignore_obstacles)$/;"	f	class:AStar
 searcher_C	dot_game_engine/lua5.3.5/loadlib.c	/^static int searcher_C (lua_State *L) {$/;"	f	file:
 searcher_Croot	dot_game_engine/lua5.3.5/loadlib.c	/^static int searcher_Croot (lua_State *L) {$/;"	f	file:
 searcher_Lua	dot_game_engine/lua5.3.5/loadlib.c	/^static int searcher_Lua (lua_State *L) {$/;"	f	file:
@@ -5500,12 +5706,15 @@ searchvar	dot_game_engine/lua5.3.5/lparser.c	/^static int searchvar (FuncState *
 seconds_per_frame	dot_game_engine/Entity.h	/^	float seconds_per_frame;$/;"	m	class:AnimatedEntity
 seconds_per_frame	dot_game_engine/TileMap.h	/^		float seconds_per_frame = 0.f;$/;"	m	struct:TileLayer::Animation
 seed	dot_game_engine/lua5.3.5/lstate.h	/^  unsigned int seed;  \/* randomized seed for hashes *\/$/;"	m	struct:global_State
+select_character	games/dungeon/game_screen.lua	/^function select_character(character)$/;"	f
 select_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node xml_node::select_node(const char_t* query, xpath_variable_set* variables) const$/;"	f	class:pugi::xml_node
 select_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node xml_node::select_node(const xpath_query& query) const$/;"	f	class:pugi::xml_node
 select_nodes	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node_set xml_node::select_nodes(const char_t* query, xpath_variable_set* variables) const$/;"	f	class:pugi::xml_node
 select_nodes	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node_set xml_node::select_nodes(const xpath_query& query) const$/;"	f	class:pugi::xml_node
 select_single_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node xml_node::select_single_node(const char_t* query, xpath_variable_set* variables) const$/;"	f	class:pugi::xml_node
 select_single_node	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_node xml_node::select_single_node(const xpath_query& query) const$/;"	f	class:pugi::xml_node
+select_unit	games/napoleonic/main.lua	/^function select_unit(unit)$/;"	f
+self.layer+1, { x 	games/dungeon/menu_screen.lua	/^    self.layer+1, { x = 50, y = 100 }, { width = 40, height = 40 }, function() print("click on icon") end)$/;"	f
 semerror	dot_game_engine/lua5.3.5/lparser.c	/^static l_noret semerror (LexState *ls, const char *msg) {$/;"	f	file:
 seminfo	dot_game_engine/lua5.3.5/llex.h	/^  SemInfo seminfo;$/;"	m	struct:Token
 sensor	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        SensorEvent           sensor;            \/\/\/< Sensor event parameters (Event::SensorChanged)$/;"	m	union:sf::Event::__anon31
@@ -5544,11 +5753,17 @@ set_dimensions	dot_game_engine/Screen.cpp	/^void Screen::set_dimensions(std::str
 set_draw_entities_ordered_by_position	dot_game_engine/LuaExporter.cpp	/^	static int set_draw_entities_ordered_by_position(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_draw_in_position_order	dot_game_engine/Screen.cpp	/^void Screen::set_draw_in_position_order(int layer, bool order) {$/;"	f	class:Screen
 set_entity_callback	dot_game_engine/Screen.cpp	/^void Screen::set_entity_callback(std::string id, LuaObject callback) {$/;"	f	class:Screen
+set_entity_view	dot_game_engine/LuaExporter.cpp	/^	static int set_entity_view(lua_State* state) {$/;"	f	namespace:LuaExporter
+set_entity_view	dot_game_engine/Screen.cpp	/^void Screen::set_entity_view(std::string id, int x, int y, int w, int h) {$/;"	f	class:Screen
 set_entity_visibility	dot_game_engine/LuaExporter.cpp	/^	static int set_entity_visibility(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_entity_visibility	dot_game_engine/Screen.cpp	/^void Screen::set_entity_visibility(std::string id, bool visible) {$/;"	f	class:Screen
 set_env	dot_game_engine/lua5.3.5/loadlib.c	/^static void set_env (lua_State *L) {$/;"	f	file:
+set_focused_entity	dot_game_engine/LuaExporter.cpp	/^	static int set_focused_entity(lua_State *state) {$/;"	f	namespace:LuaExporter
+set_focused_entity	dot_game_engine/Screen.cpp	/^void Screen::set_focused_entity(ScreenEntity* entity) {$/;"	f	class:Screen
 set_font	dot_game_engine/Resources.cpp	/^void Resources::set_font(std::string key, int height, int spacing, std::string texture) {$/;"	f	class:Resources
-set_font_letter	dot_game_engine/Resources.cpp	/^void Resources::set_font_letter(std::string key, int letter_code, int x, int y, int w, int f) {$/;"	f	class:Resources
+set_font_letter	dot_game_engine/Resources.cpp	/^void Resources::set_font_letter(std::string key, int letter_code, int x, int y, int w, int f, int b) {$/;"	f	class:Resources
+set_layered_panel_texture	dot_game_engine/LuaExporter.cpp	/^	static int set_layered_panel_texture(lua_State *state) {$/;"	f	namespace:LuaExporter
+set_layered_panel_texture	dot_game_engine/Screen.cpp	/^void Screen::set_layered_panel_texture($/;"	f	class:Screen
 set_letter	dot_game_engine/Text.cpp	/^static void set_letter(sf::Vertex *quad, float x, float y, float ox, float oy, float w, float h, sf::Color color) {$/;"	f	file:
 set_map_tile	dot_game_engine/LuaExporter.cpp	/^	static int set_map_tile(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_memory_management_functions	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void PUGIXML_FUNCTION set_memory_management_functions(allocation_function allocate, deallocation_function deallocate)$/;"	f	namespace:pugi
@@ -5567,6 +5782,8 @@ set_quad_tex_coords	dot_game_engine/Entity.cpp	/^void Entity::set_quad_tex_coord
 set_right	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		void set_right(xpath_ast_node* value)$/;"	f	class:xpath_ast_node
 set_segmented_panel_texture	dot_game_engine/LuaExporter.cpp	/^	static int set_segmented_panel_texture(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_segmented_panel_texture	dot_game_engine/Screen.cpp	/^void Screen::set_segmented_panel_texture($/;"	f	class:Screen
+set_shader	dot_game_engine/Entity.h	/^	void set_shader(std::string path) { shader.loadFromFile(path, sf::Shader::Fragment); }$/;"	f	class:Entity
+set_shader_uniform	dot_game_engine/LuaExporter.cpp	/^	static int set_shader_uniform(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_show_origin	dot_game_engine/Entity.cpp	/^void Entity::set_show_origin(bool show) { $/;"	f	class:Entity
 set_show_origin	dot_game_engine/LuaExporter.cpp	/^	static int set_show_origin(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_show_origin	dot_game_engine/Screen.cpp	/^void Screen::set_show_origin(std::string id, bool show, sf::Color color) {$/;"	f	class:Screen
@@ -5580,7 +5797,7 @@ set_text	dot_game_engine/Text.cpp	/^void Text::set_text(std::string text) {$/;"	
 set_texture	dot_game_engine/Entity.h	/^	void set_texture(sf::Texture* texture) { this->texture = texture; }$/;"	f	class:Entity
 set_tile	dot_game_engine/LuaExporter.cpp	/^	static int set_tile(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_tile	dot_game_engine/Screen.cpp	/^void Screen::set_tile($/;"	f	class:Screen
-set_tile	dot_game_engine/TileMap.cpp	/^void MapLoader::set_tile(TileMap &tilemap, std::string layer_id, int x, int y, int tx, int ty) {$/;"	f	class:MapLoader
+set_tile	dot_game_engine/TileMap.cpp	/^void MapLoader::set_tile(TileMap &tilemap, std::string layer_id, int x, int y, unsigned int tile_id) {$/;"	f	class:MapLoader
 set_tile	dot_game_engine/TileMap.cpp	/^void TileLayer::set_tile($/;"	f	class:TileLayer
 set_tilemap_path	dot_game_engine/LuaExporter.cpp	/^	static int set_tilemap_path(lua_State *state) {$/;"	f	namespace:LuaExporter
 set_tilemap_path	dot_game_engine/Resources.cpp	/^void Resources::set_tilemap_path(std::string path) {$/;"	f	class:Resources
@@ -5736,6 +5953,7 @@ sf	dot_game_engine/SFML-2.5.1/include/SFML/Window/VideoMode.hpp	/^namespace sf$/
 sf	dot_game_engine/SFML-2.5.1/include/SFML/Window/Window.hpp	/^namespace sf$/;"	n
 sf	dot_game_engine/SFML-2.5.1/include/SFML/Window/WindowHandle.hpp	/^namespace sf$/;"	n
 sf	dot_game_engine/SFML-2.5.1/include/SFML/Window/WindowStyle.hpp	/^namespace sf$/;"	n
+shader	dot_game_engine/Entity.h	/^	sf::Shader shader;$/;"	m	class:Entity
 shader	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderStates.hpp	/^    const Shader*  shader;    \/\/\/< Shader$/;"	m	class:sf::RenderStates
 shift	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        bool          shift;   \/\/\/< Is the Shift key pressed?$/;"	m	struct:sf::Event::KeyEvent
 short_src	dot_game_engine/lua5.3.5/lua.h	/^  char short_src[LUA_IDSIZE]; \/* (S) *\/$/;"	m	struct:lua_Debug
@@ -5814,6 +6032,7 @@ start_animation	dot_game_engine/Screen.cpp	/^void Screen::start_animation(std::s
 start_animation	dot_game_engine/Sprite.cpp	/^void Sprite::start_animation(std::string key) { set_animation(key, false); }$/;"	f	class:Sprite
 start_capture	dot_game_engine/lua5.3.5/lstrlib.c	/^static const char *start_capture (MatchState *ms, const char *s,$/;"	f	file:
 start_game	games/cards/main.lua	/^function start_game()$/;"	f
+start_game	games/dungeon/main.lua	/^function start_game()$/;"	f
 start_game	games/napoleonic/main.lua	/^function start_game()$/;"	f
 start_game	games/ww2/main.lua	/^function start_game()$/;"	f
 startpc	dot_game_engine/lua5.3.5/lobject.h	/^  int startpc;  \/* first point where variable is active *\/$/;"	m	struct:LocVar
@@ -5921,6 +6140,7 @@ t	dot_game_engine/lua5.3.5/lparser.h	/^  int t;  \/* patch list of 'exit when tr
 t	dot_game_engine/lua5.3.5/ltable.c	/^  Table *t;$/;"	m	struct:__anon23	file:
 tab_funcs	dot_game_engine/lua5.3.5/ltablib.c	/^static const luaL_Reg tab_funcs[] = {$/;"	v	file:
 table	dot_game_engine/tmxlite/detail/pugixml.cpp	/^			const unsigned char* table;$/;"	m	union:xpath_ast_node::__anon39	file:
+table.contains	games/dungeon/main.lua	/^function table.contains(list, element)$/;"	f
 tag_error	dot_game_engine/lua5.3.5/lauxlib.c	/^static void tag_error (lua_State *L, int arg, int tag) {$/;"	f	file:
 tconcat	dot_game_engine/lua5.3.5/ltablib.c	/^static int tconcat (lua_State *L) {$/;"	f	file:
 tdefl_calculate_minimum_redundancy	dot_game_engine/tmxlite/miniz.c	/^static void tdefl_calculate_minimum_redundancy(tdefl_sym_freq *A, int n)$/;"	f	file:
@@ -5972,11 +6192,13 @@ texCoordsArrayEnabled	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderTar
 text	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        TextEvent             text;              \/\/\/< Text event parameters (Event::TextEntered)$/;"	m	union:sf::Event::__anon31
 text	dot_game_engine/Text.h	/^	std::string text;$/;"	m	class:Text
 text	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xml_text xml_node::text() const$/;"	f	class:pugi::xml_node
+text_field.callback 	games/dungeon/menu_screen.lua	/^  text_field.callback = function(unicode)$/;"	f
 text_output	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void text_output(xml_buffered_writer& writer, const char_t* s, chartypex_t type, unsigned int flags)$/;"	f
 text_output_cdata	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void text_output_cdata(xml_buffered_writer& writer, const char_t* s)$/;"	f
 text_output_escaped	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void text_output_escaped(xml_buffered_writer& writer, const char_t* s, chartypex_t type)$/;"	f
 text_output_indent	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN void text_output_indent(xml_buffered_writer& writer, const char_t* indent, size_t indent_length, unsigned int depth)$/;"	f
 texture	dot_game_engine/Entity.h	/^	sf::Texture *texture = nullptr;$/;"	m	class:Entity
+texture	dot_game_engine/Panel.h	/^	std::string texture;$/;"	m	class:LayeredPanel
 texture	dot_game_engine/Panel.h	/^	std::string texture;$/;"	m	class:Panel
 texture	dot_game_engine/Panel.h	/^	std::string texture;$/;"	m	class:SegmentedPanel
 texture	dot_game_engine/Resources.h	/^	std::string texture;$/;"	m	struct:Font
@@ -5985,19 +6207,24 @@ texture	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderStates.hpp	/^    
 texture	dot_game_engine/Sprite.h	/^	std::string texture;$/;"	m	struct:AnimationResources
 texture	dot_game_engine/TileMap.h	/^	std::string texture;$/;"	m	class:TileLayer
 textureRect	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Glyph.hpp	/^    IntRect   textureRect; \/\/\/< Texture coordinates of the glyph inside the font's texture$/;"	m	class:sf::Glyph
+texture_column_count	dot_game_engine/TileMap.h	/^	int texture_column_count;$/;"	m	class:TileLayer
+texture_height	dot_game_engine/Panel.h	/^		int texture_height;$/;"	m	struct:LayeredPanel::Layer
 texture_height	dot_game_engine/Panel.h	/^	int texture_height;$/;"	m	class:Panel
 texture_height	dot_game_engine/Sprite.h	/^	int texture_height;$/;"	m	struct:AnimationResources
 texture_map	dot_game_engine/Resources.h	/^	std::map<std::string, sf::Texture> texture_map;$/;"	m	class:Resources
+texture_width	dot_game_engine/Panel.h	/^		int texture_width;$/;"	m	struct:LayeredPanel::Layer
 texture_width	dot_game_engine/Panel.h	/^	int texture_width;$/;"	m	class:Panel
 texture_width	dot_game_engine/Sprite.h	/^	int texture_width;$/;"	m	struct:AnimationResources
+texture_x	dot_game_engine/Panel.h	/^		int texture_x;$/;"	m	struct:LayeredPanel::Layer
 texture_x	dot_game_engine/Panel.h	/^	int texture_x;$/;"	m	class:Panel
 texture_x	dot_game_engine/Panel.h	/^	int texture_x;$/;"	m	class:SegmentedPanel
 texture_x	dot_game_engine/TileMap.h	/^		int texture_x = 0;$/;"	m	struct:TileLayer::Animation
-texture_x	dot_game_engine/TileMap.h	/^		int texture_x;$/;"	m	struct:TileLayer::Tile
+texture_x	dot_game_engine/TileMap.h	/^		int texture_x;	\/\/ the coordinate of the tile in the texture, in tiles (not pixels)$/;"	m	struct:TileLayer::Tile
+texture_y	dot_game_engine/Panel.h	/^		int texture_y;$/;"	m	struct:LayeredPanel::Layer
 texture_y	dot_game_engine/Panel.h	/^	int texture_y;$/;"	m	class:Panel
 texture_y	dot_game_engine/Panel.h	/^	int texture_y;$/;"	m	class:SegmentedPanel
 texture_y	dot_game_engine/TileMap.h	/^		int texture_y = 0;$/;"	m	struct:TileLayer::Animation
-texture_y	dot_game_engine/TileMap.h	/^		int texture_y;$/;"	m	struct:TileLayer::Tile
+texture_y	dot_game_engine/TileMap.h	/^		int texture_y;	\/\/ the coordinate of the tile in the texture, in tiles (not pixels)$/;"	m	struct:TileLayer::Tile
 th	dot_game_engine/lua5.3.5/lstate.h	/^  struct lua_State th;  \/* thread *\/$/;"	m	union:GCUnion	typeref:struct:GCUnion::lua_State
 thickness	dot_game_engine/Entity.h	/^		int thickness = 0;$/;"	m	struct:Entity::__anon1
 throw_error	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		void throw_error(const char* message)$/;"	f	struct:xpath_parser
@@ -6006,6 +6233,7 @@ thvalue	dot_game_engine/lua5.3.5/lobject.h	177;"	d
 tileID	dot_game_engine/tmxlite/include/tmxlite/Tileset.hpp	/^                    std::uint32_t tileID = 0;$/;"	m	struct:tmx::final::final::final::final
 tileID	dot_game_engine/tmxlite/include/tmxlite/Tileset.hpp	/^            std::uint32_t tileID = -1;$/;"	m	struct:tmx::final::final
 tile_height	dot_game_engine/TileMap.h	/^	int tile_height;$/;"	m	class:TileLayer
+tile_id	dot_game_engine/TileMap.h	/^		unsigned int tile_id;  \/\/ tile_id is the Tiled tile ID$/;"	m	struct:TileLayer::Tile
 tile_layer_ids	dot_game_engine/TileMap.h	/^	std::vector<std::string> tile_layer_ids;$/;"	m	struct:TileMap
 tile_width	dot_game_engine/TileMap.h	/^	int tile_width;$/;"	m	class:TileLayer
 tilemap	dot_game_engine/Screen.h	/^	TileMap tilemap;$/;"	m	class:Screen
@@ -6183,6 +6411,8 @@ update	dot_game_engine/TileMap.cpp	/^void TileLayer::update(float elapsed_time) 
 updateOrigin	dot_game_engine/Entity.cpp	/^void Entity::updateOrigin() {$/;"	f	class:Entity
 updateOutString	dot_game_engine/tmxlite/include/tmxlite/detail/Log.hpp	/^        static void updateOutString(std::size_t maxBuffer)$/;"	f	class:tmx::final
 updateOutline	dot_game_engine/Entity.cpp	/^void Entity::updateOutline() {$/;"	f	class:Entity
+update_sprite 	games/dungeon/character_creation_screen.lua	/^  update_sprite = function (character, sprite_dimensions)$/;"	f
+update_sprite_colors 	games/dungeon/character_creation_screen.lua	/^  update_sprite_colors = function (colors)$/;"	f
 upisopen	dot_game_engine/lua5.3.5/lfunc.h	47;"	d
 upper	dot_game_engine/tmxlite/include/tmxlite/Map.hpp	/^        std::uint16_t upper;$/;"	m	struct:tmx::Version
 upval	dot_game_engine/lua5.3.5/lparser.c	/^  lu_byte upval;  \/* true if some variable in the block is an upvalue *\/$/;"	m	struct:BlockCnt	file:
@@ -6247,8 +6477,11 @@ vertexCache	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderTarget.hpp	/^
 vertical_margin	dot_game_engine/Panel.h	/^	int vertical_margin;$/;"	m	class:SegmentedPanel
 vertices	dot_game_engine/Entity.h	/^	sf::VertexArray vertices;$/;"	m	class:Entity
 view	dot_game_engine/Screen.h	/^	ScreenView view;$/;"	m	struct:ScreenEntity
+view	dot_game_engine/Screen.h	/^	sf::View view;$/;"	m	struct:ViewedEntity
 viewChanged	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/RenderTarget.hpp	/^        bool      viewChanged;    \/\/\/< Has the current view changed since last draw?$/;"	m	struct:sf::RenderTarget::StatesCache
+viewed_entities	dot_game_engine/Screen.h	/^	std::map<std::string, ViewedEntity> viewed_entities;$/;"	m	class:Screen
 visible	dot_game_engine/tmxlite/include/tmxlite/Object.hpp	/^        bool visible() const { return m_visible; }$/;"	f	class:tmx::final
+visited	dot_game_engine/AStar.h	/^		bool visited;$/;"	m	struct:AStar::Node
 vkisinreg	dot_game_engine/lua5.3.5/lparser.h	52;"	d
 vkisvar	dot_game_engine/lua5.3.5/lparser.h	51;"	d
 vmbreak	dot_game_engine/lua5.3.5/lvm.c	767;"	d	file:
@@ -6274,6 +6507,7 @@ whilestat	dot_game_engine/lua5.3.5/lparser.c	/^static void whilestat (LexState *
 white2gray	dot_game_engine/lua5.3.5/lgc.c	70;"	d	file:
 wide_stream	dot_game_engine/tmxlite/detail/pugixml.hpp	/^		std::basic_ostream<wchar_t, std::char_traits<wchar_t> >* wide_stream;$/;"	m	class:pugi::xml_writer_stream
 width	dot_game_engine/Entity.h	/^	int width;$/;"	m	class:Entity
+width	dot_game_engine/Panel.h	/^		int width;$/;"	m	struct:LayeredPanel::Layer
 width	dot_game_engine/Resources.h	/^		int width;$/;"	m	struct:Font::Letter
 width	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Font.hpp	/^        unsigned int width;  \/\/\/< Current width of the row$/;"	m	struct:sf::Font::Row
 width	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Rect.hpp	/^    T width;  \/\/\/< Width of the rectangle$/;"	m	class:sf::Rect
@@ -6305,6 +6539,7 @@ writer	dot_game_engine/lua5.3.5/lstrlib.c	/^static int writer (lua_State *L, con
 writer	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		typedef utf16_writer writer;$/;"	t	struct:wchar_selector	file:
 writer	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		typedef utf32_writer writer;$/;"	t	struct:wchar_selector	file:
 writer	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		xml_writer& writer;$/;"	m	class:xml_buffered_writer	file:
+x	dot_game_engine/Panel.h	/^		int x;$/;"	m	struct:LayeredPanel::Layer
 x	dot_game_engine/SFML-2.5.1/include/SFML/System/Vector2.hpp	/^    T x; \/\/\/< X coordinate of the vector$/;"	m	class:sf::Vector2
 x	dot_game_engine/SFML-2.5.1/include/SFML/System/Vector3.hpp	/^    T x; \/\/\/< X coordinate of the vector$/;"	m	class:sf::Vector3
 x	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        float x;           \/\/\/< Current value of the sensor on X axis$/;"	m	struct:sf::Event::SensorEvent
@@ -6455,6 +6690,7 @@ xpath_variable_set	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	PUGI__FN xpath_
 xpath_variable_set	dot_game_engine/tmxlite/detail/pugixml.hpp	/^	class PUGIXML_CLASS xpath_variable_set$/;"	c	namespace:pugi
 xpath_variable_string	dot_game_engine/tmxlite/detail/pugixml.cpp	/^		xpath_variable_string(): xpath_variable(xpath_type_string), value(0)$/;"	f	struct:xpath_variable_string
 xpath_variable_string	dot_game_engine/tmxlite/detail/pugixml.cpp	/^	struct xpath_variable_string: xpath_variable$/;"	s	file:
+y	dot_game_engine/Panel.h	/^		int y;$/;"	m	struct:LayeredPanel::Layer
 y	dot_game_engine/SFML-2.5.1/include/SFML/System/Vector2.hpp	/^    T y; \/\/\/< Y coordinate of the vector$/;"	m	class:sf::Vector2
 y	dot_game_engine/SFML-2.5.1/include/SFML/System/Vector3.hpp	/^    T y; \/\/\/< Y coordinate of the vector$/;"	m	class:sf::Vector3
 y	dot_game_engine/SFML-2.5.1/include/SFML/Window/Event.hpp	/^        float y;           \/\/\/< Current value of the sensor on Y axis$/;"	m	struct:sf::Event::SensorEvent
@@ -6478,11 +6714,14 @@ zgetc	dot_game_engine/lua5.3.5/lzio.h	20;"	d
 zlibVersion	dot_game_engine/tmxlite/miniz.c	461;"	d	file:
 zlib_version	dot_game_engine/tmxlite/miniz.c	462;"	d	file:
 zoom_game_view	dot_game_engine/LuaExporter.cpp	/^	static int zoom_game_view(lua_State *state) {$/;"	f	namespace:LuaExporter
+{ key 	games/napoleonic/unit.lua	/^          { key = "smoke_loop", fps = 5, frames = { { x = 0, y = 4 }, { x = 1, y = 4 }, { x = 0, y = 4 }, { x = 1, y = 4 }, { x = 0, y = 4 }, function(id) remove_entity(id) end, { x = 1, y = 4 }, } },$/;"	f
+{ key 	games/napoleonic/unit.lua	/^      { key = "fire_s",    fps = 3, frames = { function(id) end, { x = 0, y = 2 }, { x = 0, y = 0 }, } },$/;"	f
 ~AnimatedEntity	dot_game_engine/Entity.h	/^	virtual ~AnimatedEntity() {}$/;"	f	class:AnimatedEntity
 ~Drawable	dot_game_engine/SFML-2.5.1/include/SFML/Graphics/Drawable.hpp	/^    virtual ~Drawable() {}$/;"	f	class:sf::Drawable
 ~Entity	dot_game_engine/Entity.cpp	/^Entity::~Entity() {}$/;"	f	class:Entity
 ~Game	dot_game_engine/Game.cpp	/^Game::~Game() { }$/;"	f	class:Game
 ~InputStream	dot_game_engine/SFML-2.5.1/include/SFML/System/InputStream.hpp	/^    virtual ~InputStream() {}$/;"	f	class:sf::InputStream
+~LayeredPanel	dot_game_engine/Panel.cpp	/^LayeredPanel::~LayeredPanel() { }$/;"	f	class:LayeredPanel
 ~Lua	dot_game_engine/Lua.cpp	/^Lua::~Lua() {$/;"	f	class:Lua
 ~LuaObject	dot_game_engine/Lua.h	/^	~LuaObject() {}$/;"	f	class:LuaObject
 ~NonCopyable	dot_game_engine/SFML-2.5.1/include/SFML/System/NonCopyable.hpp	/^    ~NonCopyable() {}$/;"	f	class:sf::NonCopyable
